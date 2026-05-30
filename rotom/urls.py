@@ -8,6 +8,7 @@ urlpatterns = [
     path('centerbased/', views.centerbased, name='centerbased'),
     path('homebased/', views.homebased, name='homebased'),
     path('ourstory/', views.ourstory, name='ourstory'),
+    path('aboutus/', views.aboutus, name='aboutus'),
     path('ourplan/', views.ourplan, name='ourplan'),
     path('take-action/', views.take_action, name='take_action'),
     path('volunteer/', views.volunteer, name='volunteer'),

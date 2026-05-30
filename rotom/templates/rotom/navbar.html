@@ -13,7 +13,7 @@
 
     <ul class="navbar-nav">
         <li><a href="/">{{ navbar_content.nav_home|default:"HOME" }}</a></li>
-        <li><a href="{% url 'ourstory' %}">{{ navbar_content.nav_about|default:"ABOUT US" }}</a></li>
+        <li><a href="{% url 'aboutus' %}">{{ navbar_content.nav_about|default:"ABOUT US" }}</a></li>
         <li><a href="{% url 'stories' %}">{{ navbar_content.nav_stories|default:"STORIES" }}</a></li>
         <li><a href="{% url 'blog' %}">{{ navbar_content.nav_blog|default:"BLOG" }}</a></li>
         <li><a href="{% url 'events' %}">{{ navbar_content.nav_events|default:"EVENTS" }}</a></li>

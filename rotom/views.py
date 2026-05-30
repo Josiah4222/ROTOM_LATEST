@@ -449,7 +449,15 @@ def champions(request):
     return render(request, 'rotom/champions.html', context)
 
 def stories(request):
-    return redirect('ourstory')
+    from rotom.models import Champion, Story
+    stories = Story.objects.filter(published=True).order_by('order', '-created_at')
+    content = _page_content('stories')
+    navbar_content = _page_content('navbar')
+    return render(request, 'rotom/stories.html', {
+        'stories': stories,
+        'content': content,
+        'navbar_content': navbar_content
+    })
 
 def blog(request):
     from .models import BlogPost
@@ -467,4 +475,16 @@ def blog_detail(request, post_id):
     return render(request, 'rotom/blog_detail.html', {
         'newsletter': post,
         'related_posts': related_posts
+    })
+def aboutus(request):
+    from rotom.models import Milestone, TeamMember
+    milestones = Milestone.objects.all().order_by('year')
+    team_members = TeamMember.objects.all()
+    content = _page_content('about')
+    navbar_content = _page_content('navbar')
+    return render(request, 'rotom/aboutus.html', {
+        'milestones': milestones,
+        'team_members': team_members,
+        'content': content,
+        'navbar_content': navbar_content,
     })

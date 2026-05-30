@@ -1,0 +1,247 @@
+{% extends 'rotom/base.html' %}
+{% load static %}
+{% load image_tags %}
+{% load lang_tags %}
+
+{% block title %}Our Journey - ROTOM Ethiopia{% endblock %}
+
+{% block hero_preload %}
+<link rel="preload" href="{% static 'images/abouthero-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
+<link rel="preload" href="{% static 'images/abouthero-hero.jpg' %}" as="image" fetchpriority="high">
+{% endblock %}
+
+{% block content %}
+{% include 'rotom/navbar.html' %}
+
+<!-- Hero Section -->
+<section class="journey-hero">
+    {% webp_picture 'images/abouthero-hero.jpg' alt="" fetchpriority="high" img_class="hero-bg-img" %}
+    <div class="hero-overlay"></div>
+    <div class="hero-content-wrapper">
+        <h1 class="hero-main-title">{{ content.hero_title|default:"About ROTOM Ethiopia" }}</h1>
+        <p class="hero-description">{{ content.hero_description|default:"Born from a deep belief in the transformative power of compassion and good deeds, we provide holistic support to vulnerable older adults who have rendered great service to the nation and their dependents, ensuring they live with dignity and respect." }}</p>
+    </div>
+</section>
+
+<!-- Vision, Values & Approach Section -->
+<section class="vision-values-section">
+    <div class="vision-values-container">
+        <div class="vva-card vision-card">
+            <div class="vva-icon">
+                {% webp_picture 'images/ourvision.jpg' alt="Our Vision" loading="lazy" width="120" height="120" %}
+            </div>
+            <h3>{{ content.vision_title|default:"Our Vision" }}</h3>
+            <p>{{ content.vision_text|default:"A dignified & fulfilled life for older persons!" }}</p>
+        </div>
+        <div class="vva-card values-card">
+            <div class="vva-icon">
+                {% webp_picture 'images/ourvalue.jpg' alt="Our Values" loading="lazy" width="120" height="120" %}
+            </div>
+            <h3>{{ content.values_title|default:"Our Values" }}</h3>
+            <p>{{ content.values_text|default:"We uphold Love Beyond Self, Honesty, Justice, Respect, Stewardship, Dignity, Teamwork, and Quality Service" }}</p>
+        </div>
+        <div class="vva-card approach-card">
+            <div class="vva-icon">
+                {% webp_picture 'images/ourapproach.jpg' alt="Our Approach" loading="lazy" width="120" height="120" %}
+            </div>
+            <h3>{{ content.approach_title|default:"Our Approach" }}</h3>
+            <p>{{ content.approach_text|default:"A holistic, multi-generational model" }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="timeline-section">
+    <div class="timeline-header">
+        <h2 class="section-title">{{ content.milestones_title|default:"Our Milestones" }}</h2>
+    </div>
+    <div class="timeline-container">
+        {% for milestone in milestones %}
+        <div class="timeline-item">
+            {% if milestone.image %}
+                {% if milestone.image.name|slice:":7" == "images/" %}
+                    <div class="card-image" onclick="openMilestoneLightbox('{% static milestone.image.name %}')">
+                        <img src="{% static milestone.image.name %}" alt="{{ milestone.year }} - {{ milestone.title }}" loading="lazy" decoding="async">
+                    </div>
+                {% else %}
+                    <div class="card-image" onclick="openMilestoneLightbox('{{ milestone.image.url }}')">
+                        <img src="{{ milestone.image.url }}" alt="{{ milestone.year }} - {{ milestone.title }}" loading="lazy" decoding="async">
+                    </div>
+                {% endif %}
+            {% endif %}
+            <div class="timeline-content">
+                <div class="year-badge">{{ milestone.year }}</div>
+                <h3>{{ milestone.title }}</h3>
+                <p>{{ milestone.description }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <p>No milestones available at the moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Staff Section -->
+<section class="staff-section">
+    <div class="staff-container">
+        <h2 class="section-title">{{ content.staff_title|default:"Meet Our Staff" }}</h2>
+        <div class="staff-grid">
+            {% for member in team_members %}
+            <div class="staff-member">
+                {% if member.image %}
+                    {% if member.image.name|slice:":7" == "images/" %}
+                        <img src="{% static member.image.name %}" alt="{{ member.name }}" loading="lazy" decoding="async">
+                    {% else %}
+                        <img src="{{ member.image.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">
+                    {% endif %}
+                {% else %}
+                    <div class="staff-placeholder"><i class="fas fa-user"></i></div>
+                {% endif %}
+                <div class="staff-info">
+                    <h3>{% bilingual member.name member.name_am %}</h3>
+                    <p>{{ member.position }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center" style="grid-column: 1 / -1; color: var(--text-muted);">No staff members available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Team Photos Section -->
+<section class="team-photos-section">
+    <div class="team-photos-container">
+        <div class="group-photos-grid">
+            <div class="team-card">
+                <h3 class="team-card-title">{{ content.core_team_title|default:"Our Core Team" }}</h3>
+                <div class="group-photo-card" onclick="openTeamLightbox('{% static 'images/dedicatedteam.jpg' %}')">
+                    <picture class="team-picture">
+                        <source srcset="{% static 'images/dedicatedteam-thumb.webp' %}" type="image/webp">
+                        <img src="{% static 'images/dedicatedteam-thumb.jpg' %}" alt="ROTOM Team" class="team-thumb-img" width="600" height="400">
+                    </picture>
+                </div>
+            </div>
+            <div class="team-card">
+                <h3 class="team-card-title">{{ content.volunteers_title|default:"Our Volunteers" }}</h3>
+                <div class="group-photo-card" onclick="openTeamLightbox('{% static 'images/volunteers_group.JPG' %}')">
+                    <picture class="team-picture">
+                        <source srcset="{% static 'images/volunteerteam-thumb.webp' %}" type="image/webp">
+                        <img src="{% static 'images/volunteerteam-thumb.jpg' %}" alt="ROTOM Volunteers" class="team-thumb-img" width="600" height="400">
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'rotom/footer.html' %}
+
+<!-- Team Photo Lightbox -->
+<div id="teamLightbox" onclick="closeTeamLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center; cursor:zoom-out;">
+    <span onclick="closeTeamLightbox()" style="position:absolute; top:1.25rem; right:1.5rem; color:white; font-size:2.5rem; cursor:pointer; line-height:1;">&times;</span>
+    <img id="teamLightboxImg" src="" alt="" style="max-width:90vw; max-height:90vh; object-fit:contain; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+</div>
+
+<!-- Milestone Photo Lightbox -->
+<div id="milestoneLightbox" onclick="closeMilestoneLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center; cursor:zoom-out;">
+    <span onclick="closeMilestoneLightbox()" style="position:absolute; top:1.25rem; right:1.5rem; color:white; font-size:2.5rem; cursor:pointer; line-height:1;">&times;</span>
+    <img id="milestoneLightboxImg" src="" alt="" style="max-width:90vw; max-height:90vh; object-fit:contain; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/milestones.css' %}">
+<style>
+    :root {
+        --main-color: #1C651B;
+        --secondary-color: #154d14;
+        --accent-color: #F1C93B;
+        --text-color: #1f2937;
+        --text-muted: #6b7280;
+        --background-light: #f9fafb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.7; color: var(--text-color); background: white; }
+    .journey-hero { position: relative; height: 55vh; min-height: 400px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 80px; }
+    .hero-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(28, 101, 27, 0.75); z-index: 1; }
+    .journey-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/%3E%3C/svg%3E"); background-repeat: repeat; z-index: 2; pointer-events: none; }
+    .hero-content-wrapper { position: relative; z-index: 3; text-align: center; color: white; padding: 2rem; max-width: 900px; margin: 0 auto; }
+    .hero-main-title { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .hero-description { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400; line-height: 1.8; opacity: 0.95; text-shadow: 0 1px 3px rgba(0,0,0,0.3); max-width: 850px; margin: 0 auto; }
+    .vision-values-section { padding: 4rem 2rem; background: white; }
+    .vision-values-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .vva-card { background: white; padding: 2.5rem 2rem; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 2px solid transparent; }
+    .vva-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); border-color: var(--main-color); }
+    .vva-icon { width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .vva-icon img { width: 100%; height: 100%; object-fit: cover; transition: all 0.3s ease; }
+    .vva-card:hover .vva-icon { transform: scale(1.1); box-shadow: 0 6px 20px rgba(28,101,27,0.3); }
+    .vva-card h3 { font-size: 1.5rem; color: var(--main-color); margin-bottom: 1rem; font-weight: 700; }
+    .vva-card p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+    .section-title { font-size: 2.5rem; font-weight: 700; color: var(--main-color); text-align: center; margin-bottom: 0.5rem; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-color); margin: 12px auto 0; border-radius: 2px; }
+    .team-photos-section { padding: 5rem 2rem; background: white; }
+    .team-photos-container { max-width: 1200px; margin: 0 auto; }
+    .team-card { text-align: center; }
+    .team-card-title { font-size: 1.5rem; font-weight: 700; color: var(--main-color); margin-bottom: 0.5rem; }
+    .team-card-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-color); margin: 12px auto 1.5rem; border-radius: 2px; }
+    .group-photos-grid { display: flex; gap: 2.5rem; margin-top: 2rem; justify-content: center; align-items: flex-start; }
+    .group-photo-card { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); transition: all 0.4s ease; opacity: 0; transform: translateY(30px); cursor: pointer; max-width: 500px; }
+    .group-photo-card.visible { opacity: 1; transform: translateY(0); }
+    .team-picture { display: block; width: 100%; background: #e8ece8; }
+    .group-photo-card img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .staff-section { padding: 5rem 2rem; background: var(--background-light); }
+    .staff-container { max-width: 1200px; margin: 0 auto; }
+    .staff-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem; margin-top: 2rem; }
+    .staff-member { text-align: center; opacity: 0; transform: translateY(30px); transition: all 0.5s ease; }
+    .staff-member.visible { opacity: 1; transform: translateY(0); }
+    .staff-member:hover { transform: translateY(-8px); }
+    .staff-member img, .staff-placeholder { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 25px rgba(0,0,0,0.12); transition: all 0.3s ease; margin: 0 auto 1rem; display: block; }
+    .staff-placeholder { background: linear-gradient(135deg, var(--main-color), var(--secondary-color)); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
+    .staff-info h3 { font-size: 1.1rem; color: var(--main-color); font-weight: 700; margin-bottom: 0.3rem; }
+    .staff-info p { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+    @media (max-width: 992px) {
+        .vision-values-container { grid-template-columns: 1fr; gap: 2rem; max-width: 600px; }
+        .journey-hero { margin-top: 70px; }
+        .staff-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    }
+    @media (max-width: 768px) {
+        .team-photos-section, .staff-section { padding: 3rem 1.5rem; }
+        .section-title { font-size: 2rem; }
+        .staff-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .staff-member img, .staff-placeholder { width: 140px; height: 140px; }
+    }
+    @media (max-width: 480px) {
+        .section-title { font-size: 1.8rem; }
+        .group-photos-grid { flex-direction: column; }
+        .staff-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        .staff-member img, .staff-placeholder { width: 120px; height: 120px; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }).observe = (() => { const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.2 }); document.querySelectorAll('.timeline-item, .group-photo-card').forEach(el => obs.observe(el)); return obs.observe.bind(obs); })();
+
+    const staffObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), index * 100);
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.staff-member').forEach(el => staffObserver.observe(el));
+
+    function openTeamLightbox(src) { document.getElementById('teamLightboxImg').src = src; document.getElementById('teamLightbox').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeTeamLightbox() { document.getElementById('teamLightbox').style.display = 'none'; document.body.style.overflow = 'auto'; }
+    function openMilestoneLightbox(src) { document.getElementById('milestoneLightboxImg').src = src; document.getElementById('milestoneLightbox').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function closeMilestoneLightbox() { document.getElementById('milestoneLightbox').style.display = 'none'; document.body.style.overflow = 'auto'; }
+    window.openTeamLightbox = openTeamLightbox;
+    window.closeTeamLightbox = closeTeamLightbox;
+    window.openMilestoneLightbox = openMilestoneLightbox;
+    window.closeMilestoneLightbox = closeMilestoneLightbox;
+</script>
+{% endblock %}

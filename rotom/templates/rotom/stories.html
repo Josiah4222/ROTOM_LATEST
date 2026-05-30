@@ -15,18 +15,25 @@
 <link rel="stylesheet" href="{% static 'css/stories_v2.css' %}?v=2">
 <style>
     .story-images {
-        display: block !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .story-images .image-wrapper:first-child {
+        grid-column: 1 / -1;
+    }
+    .story-images .image-wrapper:first-child img {
+        height: 350px;
     }
     .story-images .image-wrapper {
         width: 100%;
-        max-width: 500px;
-        margin: 0 auto;
+        margin: 0;
     }
     .story-images .image-wrapper img {
-        height: 400px;
-        max-height: 400px;
+        height: 250px;
         width: 100%;
         object-fit: cover;
+        border-radius: 8px;
     }
     .image-label {
         background: rgba(0, 0, 0, 0.7);
