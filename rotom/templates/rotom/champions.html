@@ -3,7 +3,6 @@
 {% load image_tags %}
 {% load lang_tags %}
 
-{% block title %}Educational Support for Grandchildren and Dependents{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/girls5-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -93,85 +92,81 @@
 
 <div class="main-content ethiopian-bg">
     <!-- Dashboard Section -->
-    <section class="section dashboard-section ethiopian-section-border"></section>
-    <div class="section-header">
-        <h2>Our Impact Dashboard</h2>
-        <p>Showcasing the measurable impact of our educational support programs</p>
-    </div>
+    <section class="section dashboard-section ethiopian-section-border">
+        <div class="section-header">
+            <h2>Our Impact</h2>
+            <p>Showcasing the measurable impact of our educational support programs</p>
+        </div>
 
-    <div class="dashboard-grid">
-        <div class="dashboard-card">
-            <div class="dashboard-icon">
-                <i class="fas fa-graduation-cap"></i>
-            </div>
-            <div class="dashboard-number" data-target="{{ content.stat1_num|default:'45' }}">{{ content.stat1_num|default:"45" }}</div>
-            <div class="dashboard-label">{{ content.stat1_label|default:"Graduates" }}</div>
-            <div class="dashboard-description">Students who have successfully completed their education with our support
-            </div>
-        </div>
-        <div class="dashboard-card">
-            <div class="dashboard-icon">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="dashboard-number" data-target="{{ content.stat2_num|default:'120' }}">{{ content.stat2_num|default:"120" }}</div>
-            <div class="dashboard-label">{{ content.stat2_label|default:"Grandchildren Supported" }}</div>
-            <div class="dashboard-description">Young people currently receiving educational and personal support</div>
-        </div>
-        <div class="dashboard-card">
-            <div class="dashboard-icon">
-                <i class="fas fa-university"></i>
-            </div>
-            <div class="dashboard-number" data-target="{{ content.stat3_num|default:'15' }}">{{ content.stat3_num|default:"15" }}</div>
-            <div class="dashboard-label">{{ content.stat3_label|default:"University Students" }}</div>
-            <div class="dashboard-description">Students who have progressed to higher education</div>
-        </div>
-        <div class="dashboard-card">
-            <div class="dashboard-icon">
-                <i class="fas fa-briefcase"></i>
-            </div>
-            <div class="dashboard-number" data-target="{{ content.stat4_num|default:'28' }}">{{ content.stat4_num|default:"28" }}</div>
-            <div class="dashboard-label">{{ content.stat4_label|default:"Employed Graduates" }}</div>
-            <div class="dashboard-description">Former students now contributing to the workforce</div>
-        </div>
-        <!-- <div class="dashboard-card">
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
                 <div class="dashboard-icon">
-                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-graduation-cap"></i>
                 </div>
-                <div class="dashboard-number" data-target="35">35</div>
-                <div class="dashboard-label">Community Volunteers</div>
-                <div class="dashboard-description">Graduates actively giving back to their communities</div>
-            </div> -->
-    </div>
+                <div class="dashboard-number" data-target="{{ content.stat1_num_raw|default:'45' }}">{{ content.stat1_num|default:"45" }}</div>
+                <div class="dashboard-label">{{ content.stat1_label|default:"Graduates" }}</div>
+                <div class="dashboard-description">Students who have successfully completed their education with our support
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="dashboard-number" data-target="{{ content.stat2_num_raw|default:'120' }}">{{ content.stat2_num|default:"120" }}</div>
+                <div class="dashboard-label">{{ content.stat2_label|default:"Grandchildren Supported" }}</div>
+                <div class="dashboard-description">Young people currently receiving educational and personal support</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="dashboard-number" data-target="{{ content.stat3_num_raw|default:'15' }}">{{ content.stat3_num|default:"15" }}</div>
+                <div class="dashboard-label">{{ content.stat3_label|default:"University Students" }}</div>
+                <div class="dashboard-description">Students who have progressed to higher education</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="dashboard-number" data-target="{{ content.stat4_num_raw|default:'28' }}">{{ content.stat4_num|default:"28" }}</div>
+                <div class="dashboard-label">{{ content.stat4_label|default:"Employed Graduates" }}</div>
+                <div class="dashboard-description">Former students now contributing to the workforce</div>
+            </div>
+        </div>
     </section>
 
-    <section class="section ethiopian-section-border"></section>
-    <div class="section-header">
-        <h2>{{ content.initiatives_title|default:"Our Initiatives" }}</h2>
-        <p>ROTOM Ethiopia is dedicated to empowering grandchildren and girls through comprehensive educational
-            support, fostering dignity, empowerment, and community:</p>
-    </div>
+    <section class="section">
+        <div class="section-header">
+            <h2>{{ content.initiatives_title|default:"Our Initiatives" }}</h2>
+            <p>ROTOM Ethiopia is dedicated to empowering grandchildren and girls through comprehensive educational
+                support, fostering dignity, empowerment, and community:</p>
+        </div>
 
-    <div class="services-grid">
-        <div class="service-card">
-            <h3><i class="fas fa-graduation-cap"></i> School and Personal Need Support</h3>
-            <p>Providing school tuition, supplies, and personal necessities to ensure grandchildren and girls have
-                access to quality education and proper care.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>School and Personal Need Support</h3>
+                <p>Providing school tuition, supplies, and personal necessities to ensure grandchildren and girls have
+                    access to quality education and proper care.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-school"></i>
+                <h3>Home and School Visits</h3>
+                <p>Conducting regular follow-ups to monitor student progress and provide necessary assistance for
+                    academic success.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Personal Mentorship</h3>
+                <p>Assigning mentors to challenge and inspire students, supporting their personal growth and
+                    development.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Training and Nurturing Initiatives</h3>
+                <p>Offering training programs to enhance students' skills and prepare them for a successful future.</p>
+            </div>
         </div>
-        <div class="service-card">
-            <h3><i class="fas fa-school"></i> Home and School Visits</h3>
-            <p>Conducting regular follow-ups to monitor student progress and provide necessary assistance for
-                academic success.</p>
-        </div>
-        <div class="service-card">
-            <h3><i class="fas fa-chalkboard-teacher"></i> Personal Mentorship</h3>
-            <p>Assigning mentors to challenge and inspire students, supporting their personal growth and
-                development.</p>
-        </div>
-        <div class="service-card">
-            <h3><i class="fas fa-book-open"></i> Training and Nurturing Initiatives</h3>
-            <p>Offering training programs to enhance students’ skills and prepare them for a successful future.</p>
-        </div>
-    </div>
     </section>
 
     <!-- Success Stories Section -->

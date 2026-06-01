@@ -24,8 +24,8 @@
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 3rem;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 2rem;
 }
 
 .footer-logo {
@@ -33,6 +33,18 @@
     font-weight: 700;
     margin-bottom: 1rem;
     color: white;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.footer-logo:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--secondary);
 }
 
 .footer-about p {
@@ -63,6 +75,10 @@
     background: var(--secondary);
     color: var(--primary);
     transform: translateY(-3px);
+}
+
+.footer-links-container {
+    padding-left: 2rem;
 }
 
 .footer-heading {
@@ -182,7 +198,12 @@
         text-align: center;
     }
 
-    .footer-heading:after {
+    .footer-links-container {
+        padding-left: 0;
+    }
+
+    .footer-heading:after,
+    .footer-logo:after {
         left: 50%;
         transform: translateX(-50%);
     }

@@ -343,26 +343,19 @@ html::before {
         background: rgba(28, 101, 27, 0.06);
     }
 
-    .donate-btn {
+    .navbar-nav li a.donate-btn {
         margin-top: 2rem;
-        text-align: center !important;
-        padding: 0.4rem 1.5rem 0.4rem 3.5rem !important;
+        padding: 0.4rem 1.5rem 0.4rem 4rem !important;
+        min-width: 160px;
+        height: 45px;
+        border-radius: 35px;
+        display: flex;
+        align-items: center;
         justify-content: center;
-        min-width: auto;
-        height: 48px;
-        background: linear-gradient(135deg, #1C651B, #2d5a27);
-        box-shadow: 0 4px 10px rgba(28, 101, 27, 0.2);
+        text-align: center;
     }
 
-    .donate-btn::before {
-        display: block;
-    }
-
-    .donate-btn span {
-        text-shadow: none;
-    }
-
-    .donate-btn:hover {
+    .navbar-nav li a.donate-btn:hover {
         padding-left: 4.2rem !important;
     }
 }

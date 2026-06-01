@@ -95,18 +95,17 @@ body {
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
     border: 1px solid rgba(0, 0, 0, 0.05);
-    cursor: pointer;
+    cursor: default;
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 350px;
 }
 
-.container:hover,
-.container.selected {
-    transform: translateY(-10px);
+.container:hover {
+    transform: translateY(-5px);
     box-shadow: var(--shadow-lg);
-    border: 2px solid var(--main-color);
+    border-color: var(--main-color);
 }
 
 .container.selected::after {
@@ -128,10 +127,10 @@ body {
 }
 
 .donation-amount {
-    font-size: 2.5rem;
+    font-size: 1.3rem;
     color: var(--main-color);
-    font-weight: 700;
-    margin: 1rem 0;
+    font-weight: 600;
+    margin: 0.75rem 0;
 }
 
 .impact-list {
@@ -157,7 +156,7 @@ body {
 
 .custom-donation {
     max-width: 1300px;
-    margin: -4rem auto 4rem;
+    margin: 2rem auto 4rem;
     padding: 0;
     background: white;
     border-radius: 20px;
@@ -319,6 +318,34 @@ body {
     transform: translateY(-3px);
     color: white;
     box-shadow: 0 8px 20px rgba(28, 101, 27, 0.4);
+}
+
+.donate-now-btn {
+    position: relative;
+    overflow: hidden;
+    padding-left: 2.8rem !important;
+    width: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    margin: 2rem auto 0;
+}
+.donate-now-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: url("../images/muday.jpg") center/cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1;
 }
 
 /* Impact details */

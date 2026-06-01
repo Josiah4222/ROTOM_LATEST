@@ -1,6 +1,7 @@
 # views.py (add edit views for Event and PreviousEvent)
 import json
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -11,7 +12,7 @@ from django.core.mail import send_mass_mail
 from django.conf import settings
 from django.db import models
 
-from rotom.models import Contact, Event, FeedingRegistration, Payment, PreviousEvent, VolunteerProfile, Newsletter, Subscriber, BlogPost, HouseRenovation, Story, DonationPackage, Champion, GalleryImage, Testimonial, SiteContent
+from rotom.models import Contact, Event, FeedingRegistration, Payment, PreviousEvent, VolunteerProfile, Newsletter, Subscriber, BlogPost, HouseRenovation, Story, DonationPackage, Champion, GalleryImage, Testimonial, SiteContent, CenterService, ChallengeCard
 from .forms import EventForm, PreviousEventForm, NewsletterForm  # Import the new form
 
 def custom_login(request):
@@ -893,6 +894,105 @@ def delete_center_photo(request, pk):
     return redirect('dashboard:manage_center_photos')
 
 
+# ── Center Service Management ──────────────────────────────────────────────────
+
+@staff_member_required(login_url='dashboard:login')
+def manage_center_services(request):
+    search = request.GET.get('search', '')
+    services = CenterService.objects.all().order_by('order', 'title')
+    if search:
+        services = services.filter(
+            models.Q(title__icontains=search) |
+            models.Q(description__icontains=search)
+        )
+    return render(request, 'dashboard/manage_center_services.html', {
+        'services': services,
+        'search': search,
+    })
+
+@staff_member_required(login_url='dashboard:login')
+def create_center_service(request):
+    from dashboard.forms import CenterServiceForm
+    if request.method == 'POST':
+        form = CenterServiceForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Service added successfully!')
+            return redirect('dashboard:manage_center_services')
+    else:
+        form = CenterServiceForm()
+    return render(request, 'dashboard/center_service_form.html', {'form': form, 'title': 'Add Center Service'})
+
+@staff_member_required(login_url='dashboard:login')
+def edit_center_service(request, pk):
+    from dashboard.forms import CenterServiceForm
+    service = get_object_or_404(CenterService, pk=pk)
+    if request.method == 'POST':
+        form = CenterServiceForm(request.POST, instance=service)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Service updated successfully!')
+            return redirect('dashboard:manage_center_services')
+    else:
+        form = CenterServiceForm(instance=service)
+    return render(request, 'dashboard/center_service_form.html', {'form': form, 'title': 'Edit Center Service', 'service': service})
+
+@staff_member_required(login_url='dashboard:login')
+def delete_center_service(request, pk):
+    service = get_object_or_404(CenterService, pk=pk)
+    service.delete()
+    messages.success(request, 'Service deleted successfully!')
+    return redirect('dashboard:manage_center_services')
+
+
+# ── Challenge Card Management ──────────────────────────────────────────────────
+
+@staff_member_required(login_url='dashboard:login')
+def manage_challenge_cards(request, section='elders'):
+    section = request.GET.get('section', section)
+    cards = ChallengeCard.objects.filter(section=section).order_by('order', 'title')
+    return render(request, 'dashboard/manage_challenge_cards.html', {
+        'cards': cards,
+        'section': section,
+    })
+
+@staff_member_required(login_url='dashboard:login')
+def create_challenge_card(request):
+    from dashboard.forms import ChallengeCardForm
+    section = request.GET.get('section', 'elders')
+    if request.method == 'POST':
+        form = ChallengeCardForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Card added successfully!')
+            return redirect(f'{reverse("dashboard:manage_challenge_cards")}?section={form.cleaned_data["section"]}')
+    else:
+        form = ChallengeCardForm(initial={'section': section})
+    return render(request, 'dashboard/challenge_card_form.html', {'form': form, 'title': 'Add Challenge Card'})
+
+@staff_member_required(login_url='dashboard:login')
+def edit_challenge_card(request, pk):
+    from dashboard.forms import ChallengeCardForm
+    card = get_object_or_404(ChallengeCard, pk=pk)
+    if request.method == 'POST':
+        form = ChallengeCardForm(request.POST, instance=card)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Card updated successfully!')
+            return redirect(f'{reverse("dashboard:manage_challenge_cards")}?section={card.section}')
+    else:
+        form = ChallengeCardForm(instance=card)
+    return render(request, 'dashboard/challenge_card_form.html', {'form': form, 'title': 'Edit Challenge Card', 'card': card})
+
+@staff_member_required(login_url='dashboard:login')
+def delete_challenge_card(request, pk):
+    card = get_object_or_404(ChallengeCard, pk=pk)
+    section = card.section
+    card.delete()
+    messages.success(request, 'Card deleted successfully!')
+    return redirect(f'{reverse("dashboard:manage_challenge_cards")}?section={section}')
+
+
 # Partner Management Views
 @staff_member_required(login_url='dashboard:login')
 def manage_partners(request):
@@ -1011,7 +1111,8 @@ SITE_CONTENT_DEFAULTS = [
     ('navbar', 'nav_home',      'Nav: Home',     'HOME'),
     ('navbar', 'nav_about',     'Nav: About Us', 'ABOUT US'),
     ('navbar', 'nav_stories',   'Nav: Stories',  'STORIES'),
-    ('navbar', 'nav_blog',      'Nav: Blog',     'BLOG'),
+    ('navbar', 'nav_blog',      'Nav: Blog',     'PURPOSE'),
+    ('navbar', 'nav_newsletter','Nav: Newsletter','NEWSLETTER'),
     ('navbar', 'nav_events',    'Nav: Events',   'EVENTS'),
     ('navbar', 'nav_donate',    'Nav: Engage',   'ENGAGE'),
 
@@ -1070,31 +1171,35 @@ SITE_CONTENT_DEFAULTS = [
     ('about', 'team_photo1_caption', 'Team Photo 1 Caption', 'Our Dedicated Team'),
     ('about', 'team_photo2_caption', 'Team Photo 2 Caption', 'Our Volunteers'),
     ('about', 'staff_title',         'Staff Section Title',  'Meet Our Staff'),
-    ('about', 'staff_subtitle',      'Staff Section Subtitle','The passionate individuals driving our mission forward'),
+    ('about', 'staff_subtitle',      'Staff Subtitle',       'The passionate individuals driving our mission forward'),
+    ('about', 'assembly_title',      'General Assembly Title','General Assembly'),
+    ('about', 'board_title',         'Board of Directors Title','Board Of Directors'),
+    ('about', 'core_team_title',     'Core Team Title',      'Our Core Team'),
+    ('about', 'volunteers_title',    'Volunteers Title',      'Our Volunteers'),
+
+    # ── Purpose Page ──────────────────────────────────────────────────────────
+    ('purpose', 'hero_title',              'Hero Title',              'Our Purpose'),
+    ('purpose', 'hero_subtitle',           'Hero Subtitle',           'Understanding Ethiopia\'s challenges and how ROTOM is making a difference in the lives of our elders'),
+    ('purpose', 'glance_title',            'Ethiopia at a Glance: Title',  'Ethiopia at a Glance'),
+    ('purpose', 'glance_subtitle',         'Ethiopia at a Glance: Subtitle','Understanding the demographic landscape that shapes our mission'),
+    ('purpose', 'glance_stat1_num',        'Stat 1: Number',          '135M'),
+    ('purpose', 'glance_stat1_label',      'Stat 1: Label',           'Total Population'),
+    ('purpose', 'glance_stat2_num',        'Stat 2: Number',          '5.3%'),
+    ('purpose', 'glance_stat2_label',      'Stat 2: Label',           'Over Age 60'),
+    ('purpose', 'glance_stat3_num',        'Stat 3: Number',          '71'),
+    ('purpose', 'glance_stat3_label',      'Stat 3: Label',           'Women Life Expectancy'),
+    ('purpose', 'glance_stat4_num',        'Stat 4: Number',          '65'),
+    ('purpose', 'glance_stat4_label',      'Stat 4: Label',           'Men Life Expectancy'),
+    ('purpose', 'elders_title',            'Elders Challenge: Title',     'Elders Challenge in Ethiopia'),
+    ('purpose', 'elders_subtitle',         'Elders Challenge: Subtitle',  'The hardships faced by older persons in Ethiopia'),
+    ('purpose', 'rotom_title',             'ROTOM Challenge: Title',      'The Challenge of ROTOM Ethiopia'),
+    ('purpose', 'rotom_subtitle',          'ROTOM Challenge: Subtitle',   'Understanding the operational hurdles we work tirelessly to overcome'),
 
     # ── Center-Based Care Page ───────────────────────────────────────────────
     ('centerbased', 'hero_title',    'Hero Title',           'Center-Based Senior Support'),
     ('centerbased', 'hero_subtitle', 'Hero Subtitle',        'Providing Comprehensive Care in a Dedicated Space'),
     ('centerbased', 'hero_btn',      'Hero Button',          'Discover Our Services'),
     ('centerbased', 'services_title','Services Section Title','Our Services'),
-    ('centerbased', 'svc1_title',    'Service 1 Title',      '24/7 Care'),
-    ('centerbased', 'svc1_desc',     'Service 1 Description','Round-the-clock care for seniors to ensure their safety and comfort.'),
-    ('centerbased', 'svc2_title',    'Service 2 Title',      'Nutritious Meals'),
-    ('centerbased', 'svc2_desc',     'Service 2 Description','Three nutritious meals daily'),
-    ('centerbased', 'svc3_title',    'Service 3 Title',      'Cultural Coffee Ceremony'),
-    ('centerbased', 'svc3_desc',     'Service 3 Description','Serving coffee with a cultural ceremony during lunchtime.'),
-    ('centerbased', 'svc4_title',    'Service 4 Title',      'Hygiene Support'),
-    ('centerbased', 'svc4_desc',     'Service 4 Description','Bathing sessions and haircuts for all seniors.'),
-    ('centerbased', 'svc5_title',    'Service 5 Title',      'Medical Support'),
-    ('centerbased', 'svc5_desc',     'Service 5 Description','Medical checkup for all seniors in the center'),
-    ('centerbased', 'svc6_title',    'Service 6 Title',      'Burial Services'),
-    ('centerbased', 'svc6_desc',     'Service 6 Description','Dignified burial services for seniors who pass away.'),
-    ('centerbased', 'svc7_title',    'Service 7 Title',      'Cleanliness & Maintenance'),
-    ('centerbased', 'svc7_desc',     'Service 7 Description','Regular cleaning and maintenance of the center facilities.'),
-    ('centerbased', 'svc8_title',    'Service 8 Title',      'Live Stock & Gardening'),
-    ('centerbased', 'svc8_desc',     'Service 8 Description','Seniors participate in gardening and livestock activities.'),
-    ('centerbased', 'svc9_title',    'Service 9 Title',      'Craft Corner'),
-    ('centerbased', 'svc9_desc',     'Service 9 Description','Creative crafts and activities to keep seniors engaged.'),
     ('centerbased', 'gallery_title', 'Gallery Section Title','Our Center with Photos'),
 
     # ── Home-Based Care Page ─────────────────────────────────────────────────
@@ -1108,7 +1213,7 @@ SITE_CONTENT_DEFAULTS = [
     ('homebased', 'svc2_desc',       'Service 2 Description','Offering medical services, annual health check-ups, monthly sanitation supplies, and educational resources to improve overall health.'),
     ('homebased', 'svc3_title',      'Service 3 Title',      'Income and Food Security'),
     ('homebased', 'svc3_desc',       'Service 3 Description','Providing monthly grocery support to ensure access to essential resources for older adults.'),
-    ('homebased', 'svc4_title',      'Service 4 Title',      'Educational Empowerment for Grandchildren'),
+    ('homebased', 'svc4_title',      'Service 4 Title',      'Education Support'),
     ('homebased', 'svc4_desc',       'Service 4 Description','Reducing the burden on older caregivers by supplying educational resources to empower the next generation.'),
     ('homebased', 'svc5_title',      'Service 5 Title',      'Additional Support'),
     ('homebased', 'svc5_desc',       'Service 5 Description','Facilitating home repairs, holiday packages and clothing'),
@@ -1164,8 +1269,8 @@ SITE_CONTENT_DEFAULTS = [
     ('takeaction', 'visit_title',    'Visit Section Title',  'Visit Us'),
     ('takeaction', 'visit_intro',    'Visit Section Intro',  'We warmly welcome visitors to our center. Come and see the work we do and meet the seniors we serve.'),
     ('takeaction', 'visit_hours',    'Visiting Hours',       'Monday - Friday: 9:00 AM - 5:00 PM\nSaturday: 10:00 AM - 3:00 PM'),
-    ('takeaction', 'visit_phone',    'Visit Section Phone',  '+251 989707777'),
-    ('takeaction', 'volunteer_title','Volunteer Section Title','Make a Difference'),
+    ('takeaction', 'visit_phone',    'Visit Section Phone',  'Call to Schedule'),
+    ('takeaction', 'volunteer_title','Volunteer Section Title','Volunteer'),
     ('takeaction', 'volunteer_intro','Volunteer Section Intro','Join our team of dedicated volunteers and help make a real difference in the lives of our seniors.'),
     ('takeaction', 'volunteer_opps', 'Volunteer Opportunities (one per line)','Daily care and companionship\nMedical and health support\nEducational tutoring for grandchildren\nEvent organization and coordination\nFundraising and awareness campaigns\nSkills training and workshops'),
 
@@ -1182,6 +1287,46 @@ SITE_CONTENT_DEFAULTS = [
     ('volunteer', 'gallery_title',   'Gallery Section Title','Volunteer Gallery'),
     ('volunteer', 'join_title',      'Join Section Title',   'Join Our Team'),
     ('volunteer', 'join_intro',      'Join Section Intro',   'Fill out the form below to start your volunteer journey with us'),
+
+    # ── Events Page ─────────────────────────────────────────────────────────
+    ('events', 'hero_title',         'Hero Title',           'Our Events'),
+    ('events', 'hero_subtitle',      'Hero Subtitle',        'Join us in making a difference through community gatherings, celebrations, and meaningful activities that bring joy to our seniors'),
+    ('events', 'upcoming_title',     'Upcoming Section Title','Upcoming Events'),
+    ('events', 'upcoming_subtitle',  'Upcoming Section Subtitle','Join us for our upcoming activities and make a difference in your community'),
+    ('events', 'no_events_title',    'No Events Title',      'No Upcoming Events'),
+    ('events', 'no_events_msg',      'No Events Message',    'Check back later for our upcoming events or subscribe to our newsletter to stay updated.'),
+    ('events', 'past_title',         'Past Events Title',    'Past Events'),
+    ('events', 'past_subtitle',      'Past Events Subtitle', 'Relive the memorable moments from our previous events and activities'),
+    ('events', 'no_photos_title',    'No Photos Title',      'No Event Photos Yet'),
+    ('events', 'no_photos_msg',      'No Photos Message',    "We're working on capturing memorable moments from our events. Check back soon!"),
+
+    # ── Footer ──────────────────────────────────────────────────────────────
+    ('footer', 'about_heading',      'About Heading',        'ROTOM Ethiopia'),
+    ('footer', 'about_text',         'About Text',           'Empowering older people in Ethiopia through a holistic, multigenerational approach—building communities where elders age with dignity and children & Youth grow with promise.'),
+    ('footer', 'quicklinks_heading', 'Quick Links Heading',  'Quick Links'),
+    ('footer', 'link_home',          'Link: Home',           'Home'),
+    ('footer', 'link_ourstory',      'Link: Our Story',      'Our Story'),
+    ('footer', 'link_events',        'Link: Events',         'Events'),
+    ('footer', 'link_takeaction',    'Link: Take Action',    'Take Action'),
+    ('footer', 'link_newsletter',    'Link: Newsletter',     'Newsletter'),
+    ('footer', 'contact_heading',    'Contact Heading',      'Contact Us'),
+    ('footer', 'contact_address',    'Contact Address',      'Ethiopia, Oromiya, Bishoftu'),
+    ('footer', 'contact_phone',      'Contact Phone',        '+251 989707777'),
+    ('footer', 'contact_email',      'Contact Email',        'rotomethiopia@reachone-touchone.org'),
+    ('footer', 'subscribe_heading',  'Subscribe Heading',    'Stay Updated'),
+    ('footer', 'subscribe_text',     'Subscribe Text',       'Get the latest news and updates from ROTOM Ethiopia.'),
+    ('footer', 'subscribe_placeholder','Subscribe Placeholder','Your email address'),
+    ('footer', 'subscribe_btn',      'Subscribe Button',     'Subscribe'),
+    ('footer', 'copyright',          'Copyright Text',       '© 2026 ROTOM Ethiopia. All Rights Reserved.'),
+    ('footer', 'developed_by',       'Developed By Text',    'Developed by Avodah Technology +251942365100 / +251933623024'),
+
+    # ── Newsletter Page ─────────────────────────────────────────────────────
+    ('newsletter', 'hero_title',     'Hero Title',           'Our Newsletter'),
+    ('newsletter', 'hero_subtitle',  'Hero Subtitle',        'Stay informed with the latest updates, stories, and news from ROTOM Ethiopia.'),
+    ('newsletter', 'page_title',     'Page Title',           'Newsletter'),
+    ('newsletter', 'no_posts_msg',   'No Posts Message',     'No newsletter posts available at the moment. Check back soon!'),
+    ('newsletter', 'subscribe_text', 'Subscribe Prompt',     'Subscribe to our newsletter to get the latest updates delivered to your inbox.'),
+    ('newsletter', 'subscribe_btn',  'Subscribe Button',     'Subscribe'),
 ]
 
 
@@ -1218,6 +1363,39 @@ def manage_site_content(request):
 
 
 @staff_member_required(login_url='dashboard:login')
+def delete_site_content(request, page_slug, content_key):
+    """Mark a SiteContent entry as inactive (hide from site + edit page)."""
+    page_choices_dict = dict(SiteContent.PAGE_CHOICES)
+    if page_slug not in page_choices_dict:
+        messages.error(request, 'Invalid page.')
+        return redirect('dashboard:manage_site_content')
+    obj, created = SiteContent.objects.get_or_create(
+        page=page_slug, key=content_key,
+        defaults={'label': content_key, 'value': '', 'value_am': '', 'is_active': False}
+    )
+    if not created:
+        obj.is_active = False
+        obj.save()
+    messages.success(request, f'Section removed.')
+    return redirect('dashboard:edit_page_content', page_slug=page_slug)
+
+
+@staff_member_required(login_url='dashboard:login')
+def restore_site_content(request, page_slug, content_key):
+    """Restore a previously-deleted SiteContent entry."""
+    page_choices_dict = dict(SiteContent.PAGE_CHOICES)
+    if page_slug not in page_choices_dict:
+        messages.error(request, 'Invalid page.')
+        return redirect('dashboard:manage_site_content')
+    updated = SiteContent.objects.filter(page=page_slug, key=content_key).update(is_active=True)
+    if updated:
+        messages.success(request, f'Section restored.')
+    else:
+        messages.warning(request, f'Field "{content_key}" not found.')
+    return redirect('dashboard:edit_page_content', page_slug=page_slug)
+
+
+@staff_member_required(login_url='dashboard:login')
 def edit_page_content(request, page_slug):
     """Edit all content fields for a specific page (English + Amharic)."""
     page_choices_dict = dict(SiteContent.PAGE_CHOICES)
@@ -1228,44 +1406,56 @@ def edit_page_content(request, page_slug):
     page_label = page_choices_dict[page_slug]
     fields = [(key, label, default) for (p, key, label, default) in SITE_CONTENT_DEFAULTS if p == page_slug]
 
-    # Load existing saved values
-    existing = {obj.key: obj for obj in SiteContent.objects.filter(page=page_slug)}
+    # Load existing saved values (split active vs inactive)
+    all_objs = {obj.key: obj for obj in SiteContent.objects.filter(page=page_slug)}
+    active_keys = {obj.key for obj in SiteContent.objects.filter(page=page_slug, is_active=True)}
 
     if request.method == 'POST':
         for (key, label, default) in fields:
             value = request.POST.get(key, '')
             value_am = request.POST.get(key + '_am', '')
-            if key in existing:
-                existing[key].value = value
-                existing[key].value_am = value_am
-                existing[key].save()
+            if key in all_objs:
+                obj = all_objs[key]
+                obj.value = value
+                obj.value_am = value_am
+                obj.is_active = True
+                obj.save()
             else:
                 SiteContent.objects.create(
                     page=page_slug, key=key, label=label,
-                    value=value, value_am=value_am
+                    value=value, value_am=value_am, is_active=True
                 )
         messages.success(request, f'{page_label} content updated successfully!')
         return redirect('dashboard:edit_page_content', page_slug=page_slug)
 
-    # Build form data with current values (db or default)
+    # Build form data — split into active (shown) vs deleted (hidden)
     form_fields = []
+    deleted_fields = []
     for (key, label, default) in fields:
-        obj = existing.get(key)
+        obj = all_objs.get(key)
+        is_active_saved = obj is not None and obj.is_active
         current_value = obj.value if obj is not None else default
         current_value_am = obj.value_am if obj is not None else ''
         is_long = len(default) > 80 or '\n' in default
-        form_fields.append({
+        field_data = {
             'key': key,
             'label': label,
             'value': current_value,
             'value_am': current_value_am,
             'is_long': is_long,
-        })
+            'is_saved': obj is not None,
+        }
+        # Show field if it's active (DB saved) or never saved (new default)
+        if obj is None or is_active_saved:
+            form_fields.append(field_data)
+        else:
+            deleted_fields.append(field_data)
 
     return render(request, 'dashboard/edit_page_content.html', {
         'page_slug': page_slug,
         'page_label': page_label,
         'form_fields': form_fields,
+        'deleted_fields': deleted_fields,
     })
 
 

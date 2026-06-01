@@ -38,7 +38,7 @@ class ContactForm(forms.ModelForm):
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        if not email or '@' not in email or '.' not in email:
+        if email and ('@' not in email or '.' not in email):
             raise forms.ValidationError("Please enter a valid email address.")
         return email
 
@@ -55,22 +55,22 @@ class FeedingRegistrationForm(forms.ModelForm):
         model = FeedingRegistration
         fields = ['full_name', 'email', 'phone', 'meal_type', 'location', 'preferred_date', 'notes']
         labels = {
-            'full_name': 'Full Name / ሙሉ ስም',
-            'email': 'Email Address / የኢሜይል አድራሻ',
-            'phone': 'Phone Number / ስልክ ቁጥር',
-            'meal_type': 'Meal Type / የምግብ አይነት',
-            'location': 'Location / ቦታ',
-            'preferred_date': 'Preferred Date / ተመራጭ ቀን',
-            'notes': 'Additional Notes / ተጨማሪ ማስታወሻዎች',
+            'full_name': 'Full Name',
+            'email': 'Email Address',
+            'phone': 'Phone Number',
+            'meal_type': 'Meal Type',
+            'location': 'Location',
+            'preferred_date': 'Preferred Date',
+            'notes': 'Additional Notes',
         }
         widgets = {
-            'full_name': forms.TextInput(attrs={'placeholder': 'Enter your full name / ሙሉ ስምዎን ያስገቡ', 'class': 'form-control'}),
-            'email': forms.EmailInput(attrs={'placeholder': 'Enter your email / ኢሜይልዎን ያስገቡ', 'class': 'form-control'}),
-            'phone': forms.TextInput(attrs={'placeholder': 'Enter your phone number / ስልክ ቁጥርዎን ያስገቡ', 'class': 'form-control'}),
+            'full_name': forms.TextInput(attrs={'placeholder': 'Enter your full name', 'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'Enter your email', 'class': 'form-control'}),
+            'phone': forms.TextInput(attrs={'placeholder': 'Enter your phone number', 'class': 'form-control'}),
             'meal_type': forms.Select(attrs={'class': 'form-control'}),
             'location': forms.Select(attrs={'class': 'form-control'}),
             'preferred_date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
-            'notes': forms.Textarea(attrs={'placeholder': 'E.g., type of food, number of meals, or special requests / ለምሳሌ፣ የምግብ አይነት፣ የምግቦች ብዛት፣ ወይም ልዩ ጥያቄዎች', 'rows': 4, 'class': 'form-control'}),
+            'notes': forms.Textarea(attrs={'placeholder': 'E.g., type of food, number of meals, or special requests', 'rows': 4, 'class': 'form-control'}),
         }
 
 class SubscriberForm(forms.ModelForm):

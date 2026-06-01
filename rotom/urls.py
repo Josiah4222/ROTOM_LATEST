@@ -23,5 +23,6 @@ urlpatterns = [
     path('stories/', views.stories, name='stories'),
     path('blog/', views.blog, name='blog'),
     path('blog/<int:post_id>/', views.blog_detail, name='blog_detail'),
+    path('newsletter/', views.newsletter_view, name='newsletter'),
     path('content-check/', views.content_check, name='content_check'),
 ]

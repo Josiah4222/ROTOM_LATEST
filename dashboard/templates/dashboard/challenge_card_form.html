@@ -1,0 +1,105 @@
+{% extends 'dashboard/base_admin.html' %}
+{% block title %}{% if form.instance.pk %}Edit{% else %}Add{% endif %} Challenge Card{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1 class="page-title">{% if form.instance.pk %}Edit{% else %}Add New{% endif %} Challenge Card</h1>
+        <p class="page-subtitle">Manage challenge cards for the Purpose page</p>
+    </div>
+    <a href="{% url 'dashboard:manage_challenge_cards' %}?section={% if form.instance.pk %}{{ form.instance.section }}{% else %}{{ request.GET.section }}{% endif %}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="alert alert-info py-2 mb-4">
+    <i class="fas fa-language me-2"></i>
+    Fields marked <strong>🇪🇹 አማርኛ</strong> are Amharic translations — all optional.
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Section *</label>
+                    {{ form.section }}
+                    {% if form.section.errors %}<div class="text-danger small">{{ form.section.errors }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Display Order</label>
+                    {{ form.order }}
+                    {% if form.order.errors %}<div class="text-danger small">{{ form.order.errors }}</div>{% endif %}
+                    <small class="text-muted">Lower numbers appear first</small>
+                </div>
+                <div class="col-md-4 d-flex align-items-end pb-1">
+                    <div class="form-check">
+                        {{ form.is_active }}
+                        <label class="form-check-label" for="{{ form.is_active.id_for_label }}">Active</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Title <span class="text-muted fw-normal">(English)</span> *</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<div class="text-danger small">{{ form.title.errors }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">🇪🇹 አማርኛ — Title</label>
+                    {{ form.title_am }}
+                    {% if form.title_am.errors %}<div class="text-danger small">{{ form.title_am.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Subtitle <span class="text-muted fw-normal">(English)</span></label>
+                    {{ form.subtitle }}
+                    {% if form.subtitle.errors %}<div class="text-danger small">{{ form.subtitle.errors }}</div>{% endif %}
+                    <small class="text-muted">e.g., Income Shortfalls</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">🇪🇹 አማርኛ — Subtitle</label>
+                    {{ form.subtitle_am }}
+                    {% if form.subtitle_am.errors %}<div class="text-danger small">{{ form.subtitle_am.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Description <span class="text-muted fw-normal">(English)</span> *</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<div class="text-danger small">{{ form.description.errors }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">🇪🇹 አማርኛ — Description</label>
+                    {{ form.description_am }}
+                    {% if form.description_am.errors %}<div class="text-danger small">{{ form.description_am.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Icon CSS Class</label>
+                    {{ form.icon }}
+                    {% if form.icon.errors %}<div class="text-danger small">{{ form.icon.errors }}</div>{% endif %}
+                    <small class="text-muted">e.g., <code>fas fa-coins</code> — <a href="https://fontawesome.com/icons" target="_blank">Browse icons</a></small>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Card
+                </button>
+                <a href="{% url 'dashboard:manage_challenge_cards' %}?section={% if form.instance.pk %}{{ form.instance.section }}{% else %}{{ request.GET.section }}{% endif %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

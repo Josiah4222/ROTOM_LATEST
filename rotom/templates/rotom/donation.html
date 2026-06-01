@@ -1,7 +1,6 @@
 {% extends 'rotom/base.html' %}
 {% load static %}
 
-{% block title %}Donate - ROTOM Ethiopia{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/helpingothers-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -46,9 +45,9 @@
         {% endif %}
         <div class="wrapper">
             {% for package in packages %}
-            <div class="container" onclick="selectAmount({{ package.amount }})">
+            <div class="container">
                 <h3>{{ package.title }}</h3>
-                <div class="donation-amount">{{ package.amount|floatformat:0 }} ETB</div>
+                <div class="donation-amount">{{ package.amount|floatformat:0 }} ETB/month</div>
                 <p>{{ package.description }}</p>
                 <ul class="impact-list">
                     {% for feature in package.get_features_list %}
@@ -92,13 +91,13 @@
                             </div>
 
                             <div class="form-group full-width">
-                                <label for="email">Email Address *</label>
-                                <input type="email" name="email" placeholder="your.email@example.com" required>
+                                <label for="email">Email Address</label>
+                                <input type="email" name="email" placeholder="your.email@example.com">
                             </div>
 
                             <div class="form-group full-width">
-                                <label for="phone_number">Phone Number (Optional)</label>
-                                <input type="text" name="phone_number" placeholder="e.g., 0912345678">
+                                <label for="phone_number">Phone Number *</label>
+                                <input type="text" name="phone_number" placeholder="e.g., 0912345678" required>
                             </div>
                         </div>
 
@@ -106,8 +105,8 @@
                             <p id="impactText"></p>
                         </div>
 
-                        <button type="submit" class="submit-btn">
-                            <i class="fas fa-heart"></i> Donate Now
+                        <button type="submit" class="submit-btn donate-now-btn">
+                            <span>Donate Now</span>
                         </button>
                     </form>
 

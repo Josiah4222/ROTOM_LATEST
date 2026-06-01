@@ -2,7 +2,7 @@ from django import forms
 from rotom.models import (
     Event, PreviousEvent, Newsletter, BlogPost, Story, DonationPackage,
     Champion, GalleryImage, Milestone, TeamMember, CenterPhoto, Partner,
-    Testimonial, HouseRenovation, VolunteerGallery
+    Testimonial, HouseRenovation, VolunteerGallery, CenterService, ChallengeCard
 )
 
 # ── Shared widget helpers ─────────────────────────────────────────────────────
@@ -370,6 +370,56 @@ class TeamMemberForm(forms.ModelForm):
 
 
 # ── Center Photo ──────────────────────────────────────────────────────────────
+
+class CenterServiceForm(forms.ModelForm):
+    class Meta:
+        model = CenterService
+        fields = ['title', 'title_am', 'description', 'description_am', 'icon', 'order', 'is_active']
+        widgets = {
+            'title': text('e.g., 24/7 Care'),
+            'title_am': text('ለምሳሌ፦ የሙሉ ጊዜ እንክብካቤ'),
+            'description': textarea('Brief description...', rows=3),
+            'description_am': textarea('አጭር መግለጫ...', rows=3),
+            'icon': text('e.g., fas fa-clock'),
+            'order': number(),
+            'is_active': checkbox(),
+        }
+        labels = {
+            'title': 'Title (English)',
+            'title_am': 'Title' + AM_NOTE,
+            'description': 'Description (English)',
+            'description_am': 'Description' + AM_NOTE,
+            'icon': 'Icon CSS Class',
+        }
+
+
+class ChallengeCardForm(forms.ModelForm):
+    class Meta:
+        model = ChallengeCard
+        fields = ['section', 'title', 'title_am', 'subtitle', 'subtitle_am', 'description', 'description_am', 'icon', 'order', 'is_active']
+        widgets = {
+            'section': forms.Select(attrs={'class': 'form-select'}),
+            'title': text('e.g., Financial Insecurity'),
+            'title_am': text('የአማርኛ ርዕስ'),
+            'subtitle': text('e.g., Income Shortfalls'),
+            'subtitle_am': text('የአማርኛ ንዑስ ርዕስ'),
+            'description': textarea('Card body text...', rows=4),
+            'description_am': textarea('የአማርኛ ጽሑፍ...', rows=4),
+            'icon': text('e.g., fas fa-coins'),
+            'order': number(),
+            'is_active': checkbox(),
+        }
+        labels = {
+            'section': 'Section',
+            'title': 'Title (English)',
+            'title_am': 'Title' + AM_NOTE,
+            'subtitle': 'Subtitle (English)',
+            'subtitle_am': 'Subtitle' + AM_NOTE,
+            'description': 'Description (English)',
+            'description_am': 'Description' + AM_NOTE,
+            'icon': 'Icon CSS Class',
+        }
+
 
 class CenterPhotoForm(forms.ModelForm):
     class Meta:

@@ -302,6 +302,28 @@ body {
     transition: var(--transition);
 }
 
+.donate-now-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 2.8rem !important;
+}
+.donate-now-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: url("../images/muday.jpg") center/cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
 .btn-primary {
     background: var(--main-color);
     color: white;

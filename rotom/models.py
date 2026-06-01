@@ -166,7 +166,7 @@ class PreviousEvent(models.Model):
 class Contact(models.Model):
     name = models.CharField(max_length=100)
     location = models.CharField(max_length=200)
-    email = models.EmailField(db_index=True)
+    email = models.EmailField(blank=True, null=True, db_index=True)
     phone_number = models.CharField(max_length=15, blank=True, null=True)
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
@@ -528,6 +528,10 @@ class SiteContent(models.Model):
         ('stories', 'Stories Page'),
         ('takeaction', 'Take Action Page'),
         ('volunteer', 'Volunteer Page'),
+        ('purpose', 'Purpose Page'),
+        ('events', 'Events Page'),
+        ('footer', 'Footer'),
+        ('newsletter', 'Newsletter Page'),
     ]
 
     page = models.CharField(max_length=50, choices=PAGE_CHOICES, db_index=True)
@@ -535,6 +539,7 @@ class SiteContent(models.Model):
     label = models.CharField(max_length=200, help_text="Human-readable label shown in the dashboard")
     value = models.TextField(blank=True, help_text="The text content displayed on the website (English)")
     value_am = models.TextField(blank=True, default='', help_text="Amharic translation (optional)")
+    is_active = models.BooleanField(default=True, help_text="Check to display on website")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -600,3 +605,49 @@ class VolunteerGallery(models.Model):
     class Meta:
         ordering = ['order', '-created_at']
         verbose_name_plural = "Volunteer Gallery"
+
+
+class CenterService(models.Model):
+    """Editable service card for the Center-Based Care page, orderable via dashboard."""
+    title = models.CharField(max_length=200, help_text="Service title (e.g., 24/7 Care)")
+    title_am = models.CharField(max_length=200, blank=True, help_text="Amharic translation of title (optional)")
+    description = models.TextField(help_text="Service description")
+    description_am = models.TextField(blank=True, help_text="Amharic translation of description (optional)")
+    icon = models.CharField(max_length=50, default='fas fa-heart', help_text="Font Awesome icon class (e.g., fas fa-clock)")
+    order = models.IntegerField(default=0, help_text="Display order (lower numbers appear first)")
+    is_active = models.BooleanField(default=True, help_text="Check to display on center-based page")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order', 'title']
+        verbose_name_plural = "Center Services"
+
+    def __str__(self):
+        return self.title
+
+
+class ChallengeCard(models.Model):
+    SECTION_CHOICES = [
+        ('elders', "Elders Challenge in Ethiopia"),
+        ('rotom', "The Challenge of ROTOM Ethiopia"),
+    ]
+    section = models.CharField(max_length=20, choices=SECTION_CHOICES, db_index=True)
+    title = models.CharField(max_length=200, help_text="Card title (e.g., Financial Insecurity)")
+    title_am = models.CharField(max_length=200, blank=True, help_text="Amharic translation (optional)")
+    subtitle = models.CharField(max_length=200, blank=True, help_text="Short subtitle/emphasis (e.g., Income Shortfalls)")
+    subtitle_am = models.CharField(max_length=200, blank=True, help_text="Amharic translation of subtitle (optional)")
+    description = models.TextField(help_text="Main body text")
+    description_am = models.TextField(blank=True, help_text="Amharic translation of description (optional)")
+    icon = models.CharField(max_length=50, default='fas fa-exclamation-triangle', help_text="Font Awesome icon class")
+    order = models.IntegerField(default=0, help_text="Display order (lower numbers appear first)")
+    is_active = models.BooleanField(default=True, help_text="Check to display on website")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['section', 'order', 'title']
+        verbose_name_plural = "Challenge Cards"
+
+    def __str__(self):
+        return f"[{self.get_section_display()}] {self.title}"

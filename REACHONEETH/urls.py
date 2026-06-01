@@ -20,6 +20,8 @@ from django.urls import path, include
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.shortcuts import render
+from django.views.generic.base import RedirectView
+from django.templatetags.static import static as static_url
 
 # Custom error handlers
 def custom_404(request, exception):
@@ -36,4 +38,9 @@ urlpatterns = [
 
 # Serve media files (Nginx handles this in production, fallback for dev)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Redirect /logo.png for browsers that auto-request it
+urlpatterns += [
+    path('logo.png', RedirectView.as_view(url=static_url('images/logo.png'), permanent=True)),
+]
 

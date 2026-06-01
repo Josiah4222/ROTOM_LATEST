@@ -569,6 +569,16 @@
                 </a>
             </li>
             <li class="nav-item">
+                <a href="{% url 'dashboard:manage_center_services' %}" class="nav-link {% if 'center_service' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-concierge-bell"></i> Center Services
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'dashboard:manage_challenge_cards' %}?section=elders" class="nav-link {% if 'challenge_card' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-exclamation-triangle"></i> Challenge Cards
+                </a>
+            </li>
+            <li class="nav-item">
                 <a href="{% url 'dashboard:send_email' %}" class="nav-link {% if 'send_email' in request.resolver_match.url_name %}active{% endif %}">
                     <i class="fas fa-paper-plane"></i> Send Email
                 </a>

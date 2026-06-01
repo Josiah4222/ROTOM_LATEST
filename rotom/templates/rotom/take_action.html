@@ -2,7 +2,6 @@
 {% load static %}
 {% load story_filters %}
 
-{% block title %}Take Action - ROTOM Ethiopia{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/takeaction-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -54,38 +53,26 @@
                     <h3>{{ content.donate_items_title|default:"Donate Items" }}</h3>
                     <p>{{ content.donate_items_desc|default:"Your generous donations help support our programs and the elders in our care. We are currently accepting:" }}</p>
                     <ul>
-                        {% for item in content.donate_items_list|default:"Non-perishable food items\nClothing for elders (clean and gently used)\nAdult diapers\nSanitary materials\nOffice supplies (paper, pens, notebooks)\nOther essentials as needed"|splitlines %}
+                        {% for item in content.donate_items_list_raw|default:"Non-perishable food items\nClothing for elders (clean and gently used)\nAdult diapers\nSanitary materials\nOffice supplies (paper, pens, notebooks)\nOther essentials as needed"|splitlines %}
                         {% if item %}<li>{{ item }}</li>{% endif %}
                         {% endfor %}
                     </ul>
-                    <a href="{% url 'home' %}#contact" class="btn">Contact Us to Donate</a>
+                    <a href="{% url 'home' %}#contact" class="btn">Give in Kind</a>
                 </div>
             </div>
 
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="financial-support" class="give-section-enhanced">
-    <div class="give-container">
-        <div class="give-intro">
-            <h2>Financial Support</h2>
-            <p>{{ content.financial_desc|default:"Monetary donations allow us to purchase specific items, maintain our center, and expand our services. Every contribution, big or small, makes a significant impact." }}</p>
-        </div>
-        <div class="give-cards-container">
             <div class="give-card-enhanced">
                 <div class="give-card-image" style="background-image: url('{% static 'images/centerbased.jpg' %}');">
                     <div class="image-overlay-content">
                         <i class="fas fa-hand-holding-usd"></i>
-                        <h4>Financial Support</h4>
-                        <p>Monetary support allows us to expand our reach and provide comprehensive care to more elders in need.</p>
+                        <h4>Fund</h4>
+                        <p>Your monetary contributions help us sustain our programs and expand our reach.</p>
                     </div>
                 </div>
                 <div class="give-card-content">
-                    <h3>{{ content.financial_title|default:"Financial Support" }}</h3>
-                    <p>{{ content.financial_desc|default:"Monetary donations allow us to purchase specific items, maintain our center, and expand our services. Every contribution, big or small, makes a significant impact." }}</p>
-                    <a href="{% url 'donate' %}" class="btn">Make a Donation</a>
+                    <h3>Financial Donation</h3>
+                    <p>Support our mission with a financial gift. Every contribution helps us provide care, dignity, and hope to seniors in need.</p>
+                    <a href="{% url 'donate' %}" class="btn"><span>Donate Now</span></a>
                 </div>
             </div>
         </div>
@@ -114,7 +101,7 @@
                 style="display: block; text-align: center; margin-bottom: 1rem; padding: 0.75rem; border: 1px solid transparent; border-radius: 0.25rem;">
                 {% if message.tags == 'success' %}
                 <div style="color: #155724; background-color: #d4edda; border-color: #c3e6cb;">
-                    <strong>We will contact you!</strong> {{ message }}
+                    {{ message }}
                 </div>
                 {% elif message.tags == 'error' %}
                 <div style="color: #721c24; background-color: #f8d7da; border-color: #f5c6cb;">
@@ -196,7 +183,7 @@
 
                 {{ form.non_field_errors }}
 
-                <button type="submit" class="btn">Register Now</button>
+                <button type="submit" class="btn">Register Here</button>
             </form>
         </div>
     </div>
@@ -234,17 +221,14 @@
                 <div class="visit-hours">
                     <h4>Visiting Hours</h4>
                     <ul>
-                        {% for line in content.visit_hours|default:"Monday - Friday: 9:00 AM - 4:00 PM\nSaturday: 10:00 AM - 2:00 PM\nSunday: Closed"|splitlines %}
-                        {% if line %}<li>{{ line }}</li>{% endif %}
-                        {% endfor %}
+                        <li>Monday - Sunday: 9:00 AM - 5:00 PM</li>
                     </ul>
                     <p><em>Please call ahead to schedule a visit and ensure someone is available to greet you.</em></p>
-                    <p><i class="fas fa-phone"></i> {{ content.visit_phone|default:"+251 989707777" }}</p>
+                    <a href="tel:+251911234567" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 1.25rem; font-size:0.875rem; border-radius:50px; background: var(--primary-color, #1C651B); color:white; text-decoration:none; font-weight:600; width:fit-content; margin-top:0.5rem;">
+                        <i class="fas fa-phone"></i> {{ content.visit_phone|default:"Call to Schedule" }}
+                    </a>
                 </div>
             </div>
-            <a href="tel:+251911234567" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 1.25rem; font-size:0.875rem; border-radius:50px; background: var(--primary-color, #1C651B); color:white; text-decoration:none; font-weight:600; width:fit-content;">
-                <i class="fas fa-phone"></i> Call to Schedule
-            </a>
         </div>
     </div>
 </section>
@@ -258,7 +242,7 @@
             </div>
             <p><strong>Volunteer Opportunities Include:</strong></p>
             <ul>
-                {% for item in content.volunteer_opps|default:"Daily care and companionship\nAdministrative and office support\nEvent planning and organization\nMaintenance and handyman tasks\nFundraising activities\nProfessional skills (legal, medical, IT, etc.)"|splitlines %}
+                {% for item in content.volunteer_opps_raw|default:"Daily care and companionship\nAdministrative and office support\nEvent planning and organization\nMaintenance and handyman tasks\nFundraising activities\nProfessional skills (legal, medical, IT, etc.)"|splitlines %}
                 {% if item %}<li>{{ item }}</li>{% endif %}
                 {% endfor %}
             </ul>

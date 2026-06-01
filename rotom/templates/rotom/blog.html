@@ -2,7 +2,6 @@
 {% load static %}
 {% load image_tags %}
 
-{% block title %}Blog | ROTOM Ethiopia{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/bloghero-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -11,6 +10,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+<link rel="stylesheet" href="{% static 'css/programs.v2.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -24,156 +24,81 @@
     <!-- Pattern Overlay -->
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; z-index: 1; pointer-events: none;"></div>
     <div class="hero-content" style="position: relative; z-index: 2;">
-        <h1>Our Blog</h1>
-        <p>Understanding Ethiopia's challenges and how ROTOM is making a difference in the lives of our elders</p>
+        <h1>{{ content.hero_title|default:"Our Purpose" }}</h1>
+        <p>{{ content.hero_subtitle|default:"Understanding Ethiopia's challenges and how ROTOM is making a difference in the lives of our elders" }}</p>
     </div>
 </section>
 
-<!-- Intro Section -->
-<section class="intro-section">
-    <h2 class="section-title">Latest Stories & Updates</h2>
-    <p class="section-subtitle">Stay updated with the latest news and developments from ROTOM Ethiopia</p>
-</section>
-
-<!-- Blog Posts Section -->
-<section class="blog-section">
-    <div class="blog-posts">
-        {% for newsletter in newsletters %}
-        <div class="blog-card">
-            <div class="blog-visual" onclick="openLightbox('{{ newsletter.image.url }}')">
-                {% if newsletter.image %}
-                <div class="blog-image">
-                    {% webp_picture newsletter.image.url alt=newsletter.title loading="lazy" %}
-                </div>
-                {% else %}
-                <div class="blog-icon">
-                    <i class="fas fa-newspaper"></i>
-                </div>
-                {% endif %}
-            </div>
-            <div class="blog-content">
-                <span class="blog-category">ROTOM Update</span>
-                <h3 class="blog-title">{{ newsletter.title }}</h3>
-                <p class="blog-description">{{ newsletter.summary }}</p>
-                <div class="blog-stats">
-                    <span><i class="fas fa-calendar"></i> {{ newsletter.created_at|date:"F Y" }}</span>
-                </div>
-                <a href="{% url 'blog_detail' newsletter.id %}" class="blog-button">Read More</a>
-            </div>
-        </div>
-        {% empty %}
-        <div class="empty-blog">
-            <i class="fas fa-newspaper"></i>
-            <h3>No posts yet</h3>
-            <p>Check back soon for stories and updates from ROTOM Ethiopia.</p>
-        </div>
-        {% endfor %}
-    </div>
-
-    {% if newsletters.has_other_pages %}
-    <div class="pagination">
-        {% if newsletters.has_previous %}
-        <a href="?page={{ newsletters.previous_page_number }}" class="page-link">&laquo; Prev</a>
-        {% endif %}
-        {% for i in newsletters.paginator.page_range %}
-        {% if newsletters.number == i %}
-        <span class="page-link active">{{ i }}</span>
-        {% else %}
-        <a href="?page={{ i }}" class="page-link">{{ i }}</a>
-        {% endif %}
-        {% endfor %}
-        {% if newsletters.has_next %}
-        <a href="?page={{ newsletters.next_page_number }}" class="page-link">Next &raquo;</a>
-        {% endif %}
-    </div>
-    {% endif %}
-</section>
-
-<!-- Ethiopia Statistics Section -->
+{% if 'glance_title' not in content_deleted %}
+<!-- Ethiopia at a Glance -->
 <section class="stats-section">
     <div class="intro-section">
-        <h2 class="section-title">Ethiopia at a Glance</h2>
-        <p class="section-subtitle">Understanding the demographic landscape that shapes our mission</p>
+        <h2 class="section-title">{{ content.glance_title|default:"Ethiopia at a Glance" }}</h2>
+        <p class="section-subtitle">{{ content.glance_subtitle|default:"Understanding the demographic landscape that shapes our mission" }}</p>
     </div>
 
     <div class="stats-grid">
         <div class="stat-item">
-            <span class="stat-number">135M</span>
-            <span class="stat-label">Total Population</span>
+            <span class="stat-number">{{ content.glance_stat1_num|default:"135M" }}</span>
+            <span class="stat-label">{{ content.glance_stat1_label|default:"Total Population" }}</span>
         </div>
         <div class="stat-item">
-            <span class="stat-number">5.3%</span>
-            <span class="stat-label">Over Age 60</span>
+            <span class="stat-number">{{ content.glance_stat2_num|default:"5.3%" }}</span>
+            <span class="stat-label">{{ content.glance_stat2_label|default:"Over Age 60" }}</span>
         </div>
         <div class="stat-item">
-            <span class="stat-number">71</span>
-            <span class="stat-label">Women Life Expectancy</span>
+            <span class="stat-number">{{ content.glance_stat3_num|default:"71" }}</span>
+            <span class="stat-label">{{ content.glance_stat3_label|default:"Women Life Expectancy" }}</span>
         </div>
         <div class="stat-item">
-            <span class="stat-number">65</span>
-            <span class="stat-label">Men Life Expectancy</span>
+            <span class="stat-number">{{ content.glance_stat4_num|default:"65" }}</span>
+            <span class="stat-label">{{ content.glance_stat4_label|default:"Men Life Expectancy" }}</span>
         </div>
     </div>
 </section>
+{% endif %}
 
-<!-- ROTOM Solutions Section -->
+{% if 'elders_title' not in content_deleted %}
+<!-- Elders Challenge in Ethiopia -->
 <section class="solutions-section">
     <div class="intro-section">
-        <h2 class="section-title">Challenges that rotom ethiopia faces</h2>
-        <p class="section-subtitle">Understanding the operational hurdles we work tirelessly to overcome</p>
+        <h2 class="section-title">{{ content.elders_title|default:"Elders Challenge in Ethiopia" }}</h2>
+        <p class="section-subtitle">{{ content.elders_subtitle|default:"The hardships faced by older persons in Ethiopia" }}</p>
     </div>
 
-    <div class="simple-list">
-        <div class="simple-item">
-            <h3><i class="fas fa-hand-holding-usd"></i> Funding Limitations</h3>
-            <p>We rely on donations, and financial constraints often limit our ability to enroll new seniors from our
-                growing waiting list.</p>
+    <div class="services-grid">
+        {% for card in elders_cards %}
+        <div class="service-card">
+            <h3><i class="{{ card.icon }}"></i> {{ card.title }}</h3>
+            <p>{{ card.description }}</p>
         </div>
-
-        <div class="simple-item">
-            <h3><i class="fas fa-chart-line"></i> Rising Inflation</h3>
-            <p>The soaring cost of food, fuel, and basic supplies in Ethiopia puts a heavy strain on our operational
-                budget.</p>
-        </div>
-
-        <div class="simple-item">
-            <h3><i class="fas fa-door-open"></i> Facility Capacity</h3>
-            <p>Our current center is at maximum capacity, preventing us from providing 24/7 care to more homeless
-                seniors who need it.</p>
-        </div>
-
-        <div class="simple-item">
-            <h3><i class="fas fa-prescription-bottle-alt"></i> Medical Supply Scarcity</h3>
-            <p>Frequent shortages and rising prices of essential medications make it difficult to guarantee consistent
-                treatment.</p>
-        </div>
-
-        <div class="simple-item">
-            <h3><i class="fas fa-users"></i> Increasing Demand</h3>
-            <p>Every day we identify more elders living in destitute conditions, but our resources restrict the number
-                we can support.</p>
-        </div>
-
-        <div class="simple-item">
-            <h3><i class="fas fa-road"></i> Infrastructure Gaps</h3>
-            <p>Limited vehicle resources and poor road conditions make it challenging to reach home-based seniors in
-                remote areas.</p>
-        </div>
+        {% empty %}
+        <p class="text-center text-muted w-100">No challenge cards available.</p>
+        {% endfor %}
     </div>
 </section>
+{% endif %}
 
+{% if 'rotom_title' not in content_deleted %}
+<!-- The Challenge of ROTOM Ethiopia -->
+<section class="solutions-section">
+    <div class="intro-section">
+        <h2 class="section-title">{{ content.rotom_title|default:"The Challenge of ROTOM Ethiopia" }}</h2>
+        <p class="section-subtitle">{{ content.rotom_subtitle|default:"Understanding the operational hurdles we work tirelessly to overcome" }}</p>
+    </div>
 
-
-
-
-<!-- Lightbox -->
-<div class="blog-lightbox" id="blogLightbox" onclick="closeLightbox()">
-    <span class="lightbox-close">&times;</span>
-    <img src="" alt="Full size" id="lightboxImg">
-</div>
+    <div class="services-grid">
+        {% for card in rotom_cards %}
+        <div class="service-card">
+            <h3><i class="{{ card.icon }}"></i> {{ card.title }}</h3>
+            <p>{{ card.description }}</p>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted w-100">No challenge cards available.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 
 {% include 'rotom/footer.html' %}
-{% endblock %}
-{% block extra_js %}
-<script src="{% static 'js/blog.js' %}" defer></script>
 {% endblock %}

@@ -3,7 +3,6 @@
 {% load image_tags %}
 {% load lang_tags %}
 
-{% block title %}ROTOM Ethiopia - Empowering Communities{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/herosection-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -40,39 +39,39 @@
     <div class="wrapper">
         <div class="container">
             <i class="fas fa-users"></i>
-            <span class="num" data-val="{{ content.impact_stat1_num|default:'120+'|cut:'+' }}">{{ content.impact_stat1_num|default:"120+" }}</span>
+            <span class="num" data-val="{{ content.impact_stat1_num_raw|default:'120+'|cut:'+' }}">{{ content.impact_stat1_num|default:"120+" }}</span>
             <span class="text">{{ content.impact_stat1_label|default:"Elders Reached" }}</span>
         </div>
         <div class="container">
             <i class="fas fa-child"></i>
-            <span class="num" data-val="{{ content.impact_stat2_num|default:'70+'|cut:'+' }}">{{ content.impact_stat2_num|default:"70+" }}</span>
+            <span class="num" data-val="{{ content.impact_stat2_num_raw|default:'70+'|cut:'+' }}">{{ content.impact_stat2_num|default:"70+" }}</span>
             <span class="text">{{ content.impact_stat2_label|default:"Grandchildren & Dependents" }}</span>
         </div>
         <div class="container">
             <i class="fas fa-building"></i>
-            <span class="num" data-val="{{ content.impact_stat3_num|default:'30+'|cut:'+' }}">{{ content.impact_stat3_num|default:"30+" }}</span>
+            <span class="num" data-val="{{ content.impact_stat3_num_raw|default:'30+'|cut:'+' }}">{{ content.impact_stat3_num|default:"30+" }}</span>
             <span class="text">{{ content.impact_stat3_label|default:"Seniors in Center" }}</span>
         </div>
         <div class="container">
             <i class="fas fa-hands-helping"></i>
-            <span class="num" data-val="{{ content.impact_stat4_num|default:'500+'|cut:'+' }}">{{ content.impact_stat4_num|default:"500+" }}</span>
+            <span class="num" data-val="{{ content.impact_stat4_num_raw|default:'500+'|cut:'+' }}">{{ content.impact_stat4_num|default:"500+" }}</span>
             <span class="text">{{ content.impact_stat4_label|default:"Volunteers" }}</span>
         </div>
         <div class="container">
             <i class="fas fa-people-arrows"></i>
-            <span class="num" data-val="{{ content.impact_stat5_num|default:'200+'|cut:'+' }}">{{ content.impact_stat5_num|default:"200+" }}</span>
+            <span class="num" data-val="{{ content.impact_stat5_num_raw|default:'200+'|cut:'+' }}">{{ content.impact_stat5_num|default:"200+" }}</span>
             <span class="text">{{ content.impact_stat5_label|default:"Indirectly Supported" }}</span>
         </div>
     </div>
 </section>
 
 <section id="about" class="about-us section">
+    <h2 class="section-title">{{ content.about_title|default:"Our Story" }}</h2>
     <div class="about-container">
         <div class="about-image">
             {% webp_picture 'images/ourstory.jpg' alt="ROTOM Ethiopia team in action" loading="lazy" width="600" height="400" %}
         </div>
         <div class="about-content">
-            <h2 class="section-title">{{ content.about_title|default:"Our Story" }}</h2>
             <p>{{ content.about_para1|default:"Reach One Touch One Mission (ROTOM) Ethiopia began in 2017, born from a deep belief in the transformative power of compassion and good deeds. Founded by a dedicated volunteer with a heart for the forgotten, our organization was built to be a lifeline for those who need it most. ROTOM Ethiopia is a fully registered civil society organization (Certificate number 3764) operating out of our main office in Bishoftu, Ethiopia." }}</p>
             <p>{{ content.about_para2|default:"We provide holistic support to vulnerable older adults who have rendered Great Service to the Nation and their dependents, working tirelessly to elevate their dignity, improve their living conditions, and ensure they live out their years with the respect and care they deserve." }}</p>
         </div>

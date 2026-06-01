@@ -2,7 +2,6 @@
 {% load static %}
 {% load image_tags %}
 
-{% block title %}Center-Based Senior Support{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/centerbased-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -19,65 +18,30 @@
 <header class="hero" style="position: relative; overflow: hidden;">
     {% webp_picture 'images/centerbased-hero.jpg' alt="" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" %}
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(28,101,27,0.75); z-index: 1;"></div>
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; z-index: 2; pointer-events: none;"></div>
     <div class="hero-content" style="position: relative; z-index: 3;">
         <h1>{{ content.hero_title|default:"Center-Based Senior Support" }}</h1>
         <p>{{ content.hero_subtitle|default:"Providing Comprehensive Care in a Dedicated Space" }}</p>
     </div>
 </header>
 
-<section id="services" class="services section ethiopian-bg ethiopian-section-border">
+{% if 'services_title' not in content_deleted %}
+<section id="services" class="services section" style="background-color: #fafafa;">
     <h2 class="section-title">{{ content.services_title|default:"Our Services" }}</h2>
     <div class="wrapper">
+        {% for service in services %}
         <div class="container">
-            <i class="fas fa-clock"></i>
-            <span class="text">{{ content.svc1_title|default:"24/7 Care" }}</span>
-            <p>{{ content.svc1_desc|default:"Round-the-clock care for seniors to ensure their safety and comfort." }}</p>
+            <i class="{{ service.icon }}"></i>
+            <span class="text">{{ service.title }}</span>
+            <p>{{ service.description }}</p>
         </div>
-        <div class="container">
-            <i class="fas fa-utensils"></i>
-            <span class="text">{{ content.svc2_title|default:"Nutritious Meals" }}</span>
-            <p>{{ content.svc2_desc|default:"Three nutritious meals daily" }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-shower"></i>
-            <span class="text">{{ content.svc3_title|default:"Hygiene Support" }}</span>
-            <p>{{ content.svc3_desc|default:"Bathing sessions and haircuts for all seniors." }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-heartbeat"></i>
-            <span class="text">{{ content.svc4_title|default:"Medical Support" }}</span>
-            <p>{{ content.svc4_desc|default:"Medical checkup for all seniors in the center" }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-monument"></i>
-            <span class="text">{{ content.svc5_title|default:"Burial Services" }}</span>
-            <p>{{ content.svc5_desc|default:"Ensuring a dignified burial service." }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-broom"></i>
-            <span class="text">{{ content.svc6_title|default:"Cleanliness & Maintenance" }}</span>
-            <p>{{ content.svc6_desc|default:"Daily cleaning, monthly center cleaning, and well-maintained facilities." }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-seedling"></i>
-            <span class="text">{{ content.svc7_title|default:"Live Stock & Gardening" }}</span>
-            <p>{{ content.svc7_desc|default:"Engaging seniors in agricultural activities and livestock care for therapeutic and productive purposes." }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-palette"></i>
-            <span class="text">{{ content.svc8_title|default:"Craft Corner" }}</span>
-            <p>{{ content.svc8_desc|default:"Creative activities and traditional crafts to keep seniors engaged and preserve cultural heritage." }}</p>
-        </div>
-        <div class="container">
-            <i class="fas fa-coffee"></i>
-            <span class="text">{{ content.svc9_title|default:"Cultural Coffee Ceremony" }}</span>
-            <p>{{ content.svc9_desc|default:"Serving coffee with a cultural ceremony during lunchtime." }}</p>
-        </div>
+        {% empty %}
+        <p class="text-center text-muted w-100">No services available.</p>
+        {% endfor %}
     </div>
 </section>
+{% endif %}
 
-<section id="gallery" class="gallery section corner-motif ethiopian-section-border">
+<section id="gallery" class="gallery section">
     <h2 class="section-title">{{ content.gallery_title|default:"Our Center with Photos" }}</h2>
     <div class="gallery-cards">
         {% for photo in center_photos %}

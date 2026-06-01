@@ -175,9 +175,19 @@
     <div class="row g-3">
         {% for field in form_fields %}
         <div class="col-12">
-            <div class="field-card">
-                <div class="field-label">{{ field.label }}</div>
-                <span class="field-key">{{ field.key }}</span>
+            <div class="field-card position-relative">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="field-label">{{ field.label }}</div>
+                        <span class="field-key">{{ field.key }}</span>
+                    </div>
+                    <a href="{% url 'dashboard:delete_site_content' page_slug=page_slug content_key=field.key %}"
+                       class="btn btn-sm btn-outline-danger ms-3"
+                       onclick="return confirm('Delete &quot;{{ field.label }}&quot;? This cannot be undone.');"
+                       title="Delete this field">
+                       <i class="fas fa-trash-alt"></i>
+                    </a>
+                </div>
 
                 <!-- English pane -->
                 <div class="lang-pane active" data-pane="en">
@@ -217,6 +227,32 @@
         </button>
     </div>
 </form>
+
+{% if deleted_fields %}
+<hr class="my-5">
+<h4 class="mb-3 text-muted">
+    <i class="fas fa-trash-alt me-2"></i>Deleted Sections
+</h4>
+<p class="text-muted small mb-4">These sections are hidden from the live site. Click <strong>Restore</strong> to show them again.</p>
+<div class="row g-3">
+    {% for field in deleted_fields %}
+    <div class="col-md-6">
+        <div class="field-card bg-light border border-danger border-opacity-25">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="field-label text-muted text-decoration-line-through">{{ field.label }}</div>
+                    <span class="field-key">{{ field.key }}</span>
+                </div>
+                <a href="{% url 'dashboard:restore_site_content' page_slug=page_slug content_key=field.key %}"
+                   class="btn btn-sm btn-outline-success">
+                   <i class="fas fa-undo"></i> Restore
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
 
 <script>
 (function () {

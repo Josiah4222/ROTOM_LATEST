@@ -165,8 +165,6 @@ body {
 
 .container:hover,
 .service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: var(--shadow-lg);
     border-color: rgba(28, 101, 27, 0.1);
 }
 
@@ -213,7 +211,6 @@ body {
 .service-card:hover h3 i {
     background: var(--main-color);
     color: white;
-    transform: rotateY(180deg);
 }
 
 .text,

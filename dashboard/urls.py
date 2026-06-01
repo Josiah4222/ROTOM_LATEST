@@ -68,6 +68,16 @@ urlpatterns = [
     path('create-center-photo/', views.create_center_photo, name='create_center_photo'),
     path('edit-center-photo/<int:pk>/', views.edit_center_photo, name='edit_center_photo'),
     path('delete-center-photo/<int:pk>/', views.delete_center_photo, name='delete_center_photo'),
+    # Center Services
+    path('manage-center-services/', views.manage_center_services, name='manage_center_services'),
+    path('create-center-service/', views.create_center_service, name='create_center_service'),
+    path('edit-center-service/<int:pk>/', views.edit_center_service, name='edit_center_service'),
+    path('delete-center-service/<int:pk>/', views.delete_center_service, name='delete_center_service'),
+    # Challenge Cards
+    path('manage-challenge-cards/', views.manage_challenge_cards, name='manage_challenge_cards'),
+    path('create-challenge-card/', views.create_challenge_card, name='create_challenge_card'),
+    path('edit-challenge-card/<int:pk>/', views.edit_challenge_card, name='edit_challenge_card'),
+    path('delete-challenge-card/<int:pk>/', views.delete_challenge_card, name='delete_challenge_card'),
     # Partners
     path('manage-partners/', views.manage_partners, name='manage_partners'),
     path('create-partner/', views.create_partner, name='create_partner'),
@@ -98,6 +108,8 @@ urlpatterns = [
     # Site Content (Static Text Editor)
     path('site-content/', views.manage_site_content, name='manage_site_content'),
     path('site-content/<str:page_slug>/', views.edit_page_content, name='edit_page_content'),
+    path('site-content/<str:page_slug>/delete/<str:content_key>/', views.delete_site_content, name='delete_site_content'),
+    path('site-content/<str:page_slug>/restore/<str:content_key>/', views.restore_site_content, name='restore_site_content'),
     # Import Translations from JSON
     path('import-translations/', views.import_translations, name='import_translations'),
 ]

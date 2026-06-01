@@ -1,7 +1,6 @@
 {% extends "rotom/base.html" %}
 {% load static %}
 
-{% block title %}{{ newsletter.title }} | ROTOM Ethiopia{% endblock %}
 
 {% block og_title %}{{ newsletter.title }} | ROTOM Ethiopia{% endblock %}
 {% block og_description %}{{ newsletter.subject|truncatechars:150 }}{% endblock %}
@@ -24,8 +23,8 @@
         
         <div class="blog-header-content">
             <div class="container">
-                <a href="{% url 'blog' %}" class="minimal-back">
-                    <i class="fas fa-chevron-left"></i> Back to Blog
+                <a href="{% url 'newsletter' %}" class="minimal-back">
+                    <i class="fas fa-chevron-left"></i> Back to Newsletter
                 </a>
                 <div class="header-tags">
                     <span class="tag-date">{{ newsletter.created_at|date:"F j, Y" }}</span>

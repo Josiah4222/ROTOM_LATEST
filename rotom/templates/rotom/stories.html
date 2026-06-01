@@ -4,7 +4,6 @@
 {% load story_filters %}
 {% load lang_tags %}
 
-{% block title %}Transformation Stories - ROTOM Ethiopia{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/stories-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -91,12 +90,7 @@
         font-weight: 600;
         display: block;
     }
-    @media (max-width: 900px) {
-        .story-stats {
-            flex-direction: column;
-            gap: 1rem;
-        }
-    }
+
 </style>
 {% endblock %}
 
@@ -197,7 +191,7 @@
 <section class="cta-section">
     <h2>{{ content.cta_title|default:"Help Us Write More Success Stories" }}</h2>
     <div class="cta-buttons">
-        <a href="{% url 'donate' %}" class="btn btn-primary"><i class="fas fa-heart"></i> {{ content.cta_btn_donate|default:"Donate Now" }}</a>
+        <a href="{% url 'donate' %}" class="btn btn-primary donate-now-btn"><span>{{ content.cta_btn_donate|default:"Donate Now" }}</span></a>
     </div>
 </section>
 

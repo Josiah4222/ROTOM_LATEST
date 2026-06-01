@@ -2,7 +2,6 @@
 {% load static %}
 {% load image_tags %}
 
-{% block title %}Events | ROTOM Ethiopia{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/events-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -22,16 +21,16 @@
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(28, 101, 27, 0.75); z-index: 1;"></div>
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; z-index: 2; pointer-events: none;"></div>
     <div class="hero-content" style="position: relative; z-index: 3; text-align: center; color: white; padding: 2rem; max-width: 900px; margin: 0 auto;">
-        <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">Our Events</h1>
-        <p style="font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400; line-height: 1.8; opacity: 0.95; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);">Join us in making a difference through community gatherings, celebrations, and meaningful activities that bring joy to our seniors</p>
+        <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">{{ content.hero_title|default:"Our Events" }}</h1>
+        <p style="font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400; line-height: 1.8; opacity: 0.95; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);">{{ content.hero_subtitle|default:"Join us in making a difference through community gatherings, celebrations, and meaningful activities that bring joy to our seniors" }}</p>
     </div>
 </section>
 
 <!-- Upcoming Events Section -->
 <section class="section section-ethiopian ethiopian-top-border">
   <div class="section-header">
-    <h2>Upcoming Events</h2>
-    <p>Join us for our upcoming activities and make a difference in your community</p>
+    <h2>{{ content.upcoming_title|default:"Upcoming Events" }}</h2>
+    <p>{{ content.upcoming_subtitle|default:"Join us for our upcoming activities and make a difference in your community" }}</p>
   </div>
 
   <div class="events-container">
@@ -52,18 +51,18 @@
     {% else %}
     <div class="empty-state">
       <i class="far fa-calendar-times"></i>
-      <h3>No Upcoming Events</h3>
-      <p>Check back later for our upcoming events or subscribe to our newsletter to stay updated.</p>
+      <h3>{{ content.no_events_title|default:"No Upcoming Events" }}</h3>
+      <p>{{ content.no_events_msg|default:"Check back later for our upcoming events or subscribe to our newsletter to stay updated." }}</p>
     </div>
     {% endif %}
   </div>
 </section>
 
-<!-- Previous Events Gallery Section -->
+<!-- Past Events Gallery Section -->
 <section class="section section-ethiopian ethiopian-top-border">
   <div class="section-header">
-    <h2>Past Events Gallery</h2>
-    <p>Relive the memorable moments from our previous events and activities</p>
+    <h2>{{ content.past_title|default:"Past Events" }}</h2>
+    <p>{{ content.past_subtitle|default:"Relive the memorable moments from our previous events and activities" }}</p>
   </div>
 
   {% if previous_photos %}
@@ -80,8 +79,8 @@
   {% else %}
   <div class="empty-state">
     <i class="far fa-images"></i>
-    <h3>No Event Photos Yet</h3>
-    <p>We're working on capturing memorable moments from our events. Check back soon!</p>
+    <h3>{{ content.no_photos_title|default:"No Event Photos Yet" }}</h3>
+    <p>{{ content.no_photos_msg|default:"We're working on capturing memorable moments from our events. Check back soon!" }}</p>
   </div>
   {% endif %}
 

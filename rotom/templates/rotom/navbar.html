@@ -15,19 +15,17 @@
         <li><a href="/">{{ navbar_content.nav_home|default:"HOME" }}</a></li>
         <li><a href="{% url 'aboutus' %}">{{ navbar_content.nav_about|default:"ABOUT US" }}</a></li>
         <li><a href="{% url 'stories' %}">{{ navbar_content.nav_stories|default:"STORIES" }}</a></li>
-        <li><a href="{% url 'blog' %}">{{ navbar_content.nav_blog|default:"BLOG" }}</a></li>
+        <li><a href="{% url 'blog' %}">{{ navbar_content.nav_blog|default:"PURPOSE" }}</a></li>
         <li><a href="{% url 'events' %}">{{ navbar_content.nav_events|default:"EVENTS" }}</a></li>
         <li><a href="{% url 'take_action' %}" class="donate-btn"><span>{{ navbar_content.nav_donate|default:"ENGAGE" }}</span></a></li>
     </ul>
 
-    {% comment %}
     <!-- Language Toggle -->
     <button class="lang-toggle" id="langToggle" aria-label="Switch language" title="Switch language">
         <span class="lang-option" data-lang="en">EN</span>
         <span class="lang-slider"></span>
         <span class="lang-option" data-lang="am">አማ</span>
     </button>
-    {% endcomment %}
 
     <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
         <svg class="menu-icon" viewBox="0 0 24 24">
@@ -107,7 +105,24 @@
             });
         });
 
-        // Language always English
-        document.documentElement.setAttribute('data-lang', 'en');
+        // Language toggle with localStorage persistence
+        const langToggle = document.getElementById('langToggle');
+        const savedLang = localStorage.getItem('rotom_lang') || 'am';
+
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            if (langToggle) langToggle.setAttribute('data-active', lang);
+            localStorage.setItem('rotom_lang', lang);
+        }
+
+        setLanguage(savedLang);
+
+        if (langToggle) {
+            langToggle.addEventListener('click', function () {
+                const current = this.getAttribute('data-active') || 'en';
+                const next = current === 'en' ? 'am' : 'en';
+                setLanguage(next);
+            });
+        }
     });
 </script>

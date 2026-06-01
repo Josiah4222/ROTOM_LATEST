@@ -1,0 +1,993 @@
+{
+  "about": {
+    "approach_text": {
+      "label": "Approach Card Text",
+      "en": "A holistic, multi-generational model",
+      "am": "ሁሉን አቀፍ፣ ትውልድ ተከታታይ ሞዴል"
+    },
+    "approach_title": {
+      "label": "Approach Card Title",
+      "en": "Our Approach",
+      "am": "አቀራረባችን"
+    },
+    "hero_description": {
+      "label": "Hero Description",
+      "en": "Born from a deep belief in the transformative power of compassion and good deeds, we provide holistic support to vulnerable older adults who have rendered great service to the nation and their dependents, ensuring they live with dignity and respect.",
+      "am": "በርኅራኄ እና በመልካም ሥራ ትራንስፎርሜሽን ኃይል ላይ ከጥልቅ እምነት የተወለድን፣ ለሀገር ታላቅ አገልግሎት ላበረከቱ ተጋላጊ አረጋውያን እና ጥገኞቻቸው አጠቃላይ ድጋፍ እናደርጋለን፣ ይህም በክብር እና በአክብሮት እንዲኖሩ ያረጋግጣል።"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "About ROTOM Ethiopia",
+      "am": "ስለ ሮቶም ኢትዮጵያ"
+    },
+    "milestones_subtitle": {
+      "label": "Milestones Subtitle",
+      "en": "A timeline of growth and compassion",
+      "am": "የእድገት እና የርህራሄ ጊዜ መስመር"
+    },
+    "milestones_title": {
+      "label": "Milestones Section Title",
+      "en": "Our Milestones",
+      "am": "የእኛ ታሪካዊ ክንውኖች"
+    },
+    "staff_subtitle": {
+      "label": "Staff Subtitle",
+      "en": "The passionate individuals driving our mission forward",
+      "am": "ተልእኮችን ወደፊት የሚያራምዱ ቀናተኛ ግለሰቦች"
+    },
+    "staff_title": {
+      "label": "Staff Section Title",
+      "en": "Meet Our Staff",
+      "am": "ሠራተኞቻችንን ይገናኙ"
+    },
+    "team_photo1_caption": {
+      "label": "Team Photo 1 Caption",
+      "en": "Our Dedicated Team",
+      "am": "ታታሪ ቡድናችን"
+    },
+    "team_photo2_caption": {
+      "label": "Team Photo 2 Caption",
+      "en": "Our Volunteers",
+      "am": "በጎ ፈቃደኞቻችን"
+    },
+    "team_subtitle": {
+      "label": "Team Section Subtitle",
+      "en": "The dedicated people behind our mission",
+      "am": "ከተልዕኳችን ጀርባ ያሉ ታታሪ ሰዎች"
+    },
+    "team_title": {
+      "label": "Team Section Title",
+      "en": "Our Team",
+      "am": "ቡድናችን"
+    },
+    "values_text": {
+      "label": "Values Card Text",
+      "en": "We uphold Love Beyond Self, Honesty, Justice, Respect, Stewardship, Dignity, Teamwork, and Quality Service",
+      "am": "ከራስ በላይ የሆነ ፍቅርን፣ ሐቀኝነትን፣ ፍትህን፣ አክብሮትን፣ ኃላፊነትን፣ ክብርን፣ የቡድን ሥራን እና ጥራት ያለው አገልግሎት እንጠብቃለን"
+    },
+    "values_title": {
+      "label": "Values Card Title",
+      "en": "Our Values",
+      "am": "እሴቶቻችን"
+    },
+    "vision_text": {
+      "label": "Vision Card Text",
+      "en": "A dignified & fulfilled life for older persons!",
+      "am": "ለአረጋውያን ክብር ያለው እና እርካታ ያለው ሕይወት!"
+    },
+    "vision_title": {
+      "label": "Vision Card Title",
+      "en": "Our Vision",
+      "am": "ራዕያችን"
+    }
+  },
+  "centerbased": {
+    "gallery_title": {
+      "label": "Gallery Section Title",
+      "en": "Our Center with Photos",
+      "am": "ማዕከላችን በፎቶዎች"
+    },
+    "hero_btn": {
+      "label": "Hero Button",
+      "en": "Discover Our Services",
+      "am": "አገልግሎቶቻችንን ይወቁ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Providing Comprehensive Care in a Dedicated Space",
+      "am": "በተዘጋጀ ቦታ አጠቃላይ እንክብካቤ መስጠት"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Center-Based Senior Support",
+      "am": "ማዕከል ተኮር የአረጋውያን ድጋፍ"
+    },
+    "services_title": {
+      "label": "Services Section Title",
+      "en": "Our Services",
+      "am": "አገልግሎቶቻችን"
+    }
+  },
+  "champions": {
+    "gallery_intro": {
+      "label": "Gallery Intro Text",
+      "en": "Explore moments from our educational programs and the lives of our champions.",
+      "am": "ከትምህርት ፕሮግራሞቻችን እና ከአምበሎቻችን ህይወት ጊዜያትን ያስሱ።"
+    },
+    "gallery_title": {
+      "label": "Gallery Section Title",
+      "en": "Gallery",
+      "am": "ፎቶ ማሳያ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Empowering the Younger Generation Through Education and Mentorship",
+      "am": "በትምህርት እና በአማካሪነት ወጣቱን ትውልድ ማብቃት"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Educational Support for Grandchildren and Dependents",
+      "am": "ለልጅ ልጆች እና ጥገኞች የትምህርት ድጋፍ"
+    },
+    "init1_desc": {
+      "label": "Initiative 1 Description",
+      "en": "Providing notebooks, pens, uniforms, and other essential school materials.",
+      "am": "የንድፍ መጽሐፍት፣ ብዕር፣ የደንብ ልብስ እና ሌሎች አስፈላጊ የትምህርት ቁሳቁሶችን መስጠት።"
+    },
+    "init1_title": {
+      "label": "Initiative 1 Title",
+      "en": "School Supplies",
+      "am": "የትምህርት ቁሳቁሶች"
+    },
+    "init2_desc": {
+      "label": "Initiative 2 Description",
+      "en": "Covering school fees and tuition costs for enrolled students.",
+      "am": "ለተመዘገቡ ተማሪዎች የትምህርት ክፍያ እና የትምህርት ወጪዎችን መሸፈን።"
+    },
+    "init2_title": {
+      "label": "Initiative 2 Title",
+      "en": "Tuition Support",
+      "am": "የትምህርት ክፍያ ድጋፍ"
+    },
+    "init3_desc": {
+      "label": "Initiative 3 Description",
+      "en": "Connecting students with mentors who guide their academic and personal development.",
+      "am": "ተማሪዎችን በአካዳሚክ እና በግል እድገታቸው ከሚመሩ አማካሪዎች ጋር ማገናኘት።"
+    },
+    "init3_title": {
+      "label": "Initiative 3 Title",
+      "en": "Mentorship Program",
+      "am": "የአማካሪነት ፕሮግራም"
+    },
+    "init4_desc": {
+      "label": "Initiative 4 Description",
+      "en": "Supporting outstanding students to pursue higher education at university level.",
+      "am": "ልዩ ተማሪዎችን በዩኒቨርሲቲ ደረጃ ከፍተኛ ትምህርት እንዲቀጥሉ መደገፍ።"
+    },
+    "init4_title": {
+      "label": "Initiative 4 Title",
+      "en": "University Scholarships",
+      "am": "የዩኒቨርሲቲ ስኮላርሺፕ"
+    },
+    "initiatives_intro": {
+      "label": "Initiatives Intro Text",
+      "en": "We run several programs to support the educational journey of grandchildren in our care.",
+      "am": "በእኛ እንክብካቤ ውስጥ ላሉ የልጅ ልጆች የትምህርት ጉዞ ለመደገፍ ብዙ ፕሮግራሞችን እንሰራለን።"
+    },
+    "initiatives_title": {
+      "label": "Initiatives Section Title",
+      "en": "Our Initiatives",
+      "am": "ተነሳሽነቶቻችን"
+    },
+    "stat1_label": {
+      "label": "Impact Stat 1: Label",
+      "en": "Graduates",
+      "am": "ተመራቂዎች"
+    },
+    "stat1_num": {
+      "label": "Impact Stat 1: Number",
+      "en": "45",
+      "am": "45"
+    },
+    "stat2_label": {
+      "label": "Impact Stat 2: Label",
+      "en": "Grandchildren Supported",
+      "am": "ድጋፍ የተደረገላቸው የልጅ ልጆች"
+    },
+    "stat2_num": {
+      "label": "Impact Stat 2: Number",
+      "en": "120",
+      "am": "120"
+    },
+    "stat3_label": {
+      "label": "Impact Stat 3: Label",
+      "en": "University Students",
+      "am": "የዩኒቨርሲቲ ተማሪዎች"
+    },
+    "stat3_num": {
+      "label": "Impact Stat 3: Number",
+      "en": "15",
+      "am": "15"
+    },
+    "stat4_label": {
+      "label": "Impact Stat 4: Label",
+      "en": "Employed Graduates",
+      "am": "ሥራ ያገኙ ተመራቂዎች"
+    },
+    "stat4_num": {
+      "label": "Impact Stat 4: Number",
+      "en": "28",
+      "am": "28"
+    }
+  },
+  "events": {
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Join us in making a difference through community gatherings, celebrations, and meaningful activities that bring joy to our seniors",
+      "am": ""
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Our Events",
+      "am": ""
+    },
+    "no_events_msg": {
+      "label": "No Events Message",
+      "en": "Check back later for our upcoming events or subscribe to our newsletter to stay updated.",
+      "am": ""
+    },
+    "no_events_title": {
+      "label": "No Events Title",
+      "en": "No Upcoming Events",
+      "am": ""
+    },
+    "no_photos_msg": {
+      "label": "No Photos Message",
+      "en": "We're working on capturing memorable moments from our events. Check back soon!",
+      "am": ""
+    },
+    "no_photos_title": {
+      "label": "No Photos Title",
+      "en": "No Event Photos Yet",
+      "am": ""
+    },
+    "past_subtitle": {
+      "label": "Past Events Subtitle",
+      "en": "Relive the memorable moments from our previous events and activities",
+      "am": ""
+    },
+    "past_title": {
+      "label": "Past Events Title",
+      "en": "Past Events",
+      "am": ""
+    },
+    "upcoming_subtitle": {
+      "label": "Upcoming Section Subtitle",
+      "en": "Join us for our upcoming activities and make a difference in your community",
+      "am": ""
+    },
+    "upcoming_title": {
+      "label": "Upcoming Section Title",
+      "en": "Upcoming Events",
+      "am": ""
+    }
+  },
+  "footer": {
+    "about_heading": {
+      "label": "About Heading",
+      "en": "ROTOM Ethiopia",
+      "am": ""
+    },
+    "about_text": {
+      "label": "About Text",
+      "en": "Empowering older people in Ethiopia through a holistic, multigenerational approach—building communities where elders age with dignity and children & Youth grow with promise.",
+      "am": ""
+    },
+    "contact_address": {
+      "label": "Contact Address",
+      "en": "Ethiopia, Oromiya, Bishoftu",
+      "am": ""
+    },
+    "contact_email": {
+      "label": "Contact Email",
+      "en": "rotomethiopia@reachone-touchone.org",
+      "am": ""
+    },
+    "contact_heading": {
+      "label": "Contact Heading",
+      "en": "Contact Us",
+      "am": ""
+    },
+    "contact_phone": {
+      "label": "Contact Phone",
+      "en": "+251 989707777",
+      "am": ""
+    },
+    "copyright": {
+      "label": "Copyright Text",
+      "en": "© 2026 ROTOM Ethiopia. All Rights Reserved.",
+      "am": ""
+    },
+    "developed_by": {
+      "label": "Developed By Text",
+      "en": "Developed by Avodah Technology +251942365100 / +251933623024",
+      "am": ""
+    },
+    "link_events": {
+      "label": "Link: Events",
+      "en": "Events",
+      "am": ""
+    },
+    "link_home": {
+      "label": "Link: Home",
+      "en": "Home",
+      "am": ""
+    },
+    "link_newsletter": {
+      "label": "Link: Newsletter",
+      "en": "Newsletter",
+      "am": ""
+    },
+    "link_ourstory": {
+      "label": "Link: Our Story",
+      "en": "Our Story",
+      "am": ""
+    },
+    "link_takeaction": {
+      "label": "Link: Take Action",
+      "en": "Take Action",
+      "am": ""
+    },
+    "quicklinks_heading": {
+      "label": "Quick Links Heading",
+      "en": "Quick Links",
+      "am": ""
+    },
+    "subscribe_btn": {
+      "label": "Subscribe Button",
+      "en": "Subscribe",
+      "am": ""
+    },
+    "subscribe_heading": {
+      "label": "Subscribe Heading",
+      "en": "Stay Updated",
+      "am": ""
+    },
+    "subscribe_placeholder": {
+      "label": "Subscribe Placeholder",
+      "en": "Your email address",
+      "am": ""
+    },
+    "subscribe_text": {
+      "label": "Subscribe Text",
+      "en": "Get the latest news and updates from ROTOM Ethiopia.",
+      "am": ""
+    }
+  },
+  "home": {
+    "about_para1": {
+      "label": "About Paragraph 1",
+      "en": "Reach One Touch One Mission (ROTOM) Ethiopia began in 2017, born from a deep belief in the transformative power of compassion and good deeds. Founded by a dedicated volunteer with a heart for the forgotten, our organization was built to be a lifeline for those who need it most. ROTOM Ethiopia is a fully registered civil society organization (Certificate number 3764) operating out of our main office in Bishoftu, Ethiopia.",
+      "am": "ሪች ዋን ታች ዋን ሚሽን (ሮቶም) ኢትዮጵያ እ.ኤ.አ. በ2017 ተጀመረ፣ ከርህራሄ እና ከመልካም ሥራ ትራንስፎርሜሽን ኃይል ጥልቅ እምነት ተወልዷል። በተረሱት ላይ ልብ ባለው ታታሪ በጎ ፈቃደኛ የተመሠረተው ድርጅታችን በጣም ለሚፈልጉት የሕይወት መስመር እንዲሆን ተገንብቷል። ሮቶም ኢትዮጵያ ሙሉ በሙሉ የተመዘገበ የሲቪል ማህበረሰብ ድርጅት ነው (የምስክር ወረቀት ቁጥር 3764) በዋና ጽሕፈት ቤታችን በቢሾፍቱ ፣ ኢትዮጵያ ውስጥ ይሰራል።"
+    },
+    "about_para2": {
+      "label": "About Paragraph 2",
+      "en": "We provide holistic support to vulnerable older adults who have rendered Great Service to the Nation and their dependents, working tirelessly to elevate their dignity, improve their living conditions, and ensure they live out their years with the respect and care they deserve.",
+      "am": "ለሀገር ታላቅ አገልግሎት ላበረከቱ ተጋላጊ አረጋውያን እና ጥገኞቻቸው አጠቃላይ ድጋፍ እናደርጋለን፣ ክብራቸውን ከፍ ለማድረግ፣ የኑሮ ሁኔታቸውን ለማሻሻል እና ዓመታትን በሚገባቸው አክብሮት እና እንክብካቤ እንዲኖሩ ለማድረግ ደክሞ እንሰራለን።"
+    },
+    "about_title": {
+      "label": "About Section Title",
+      "en": "Our Story",
+      "am": "ታሪካችን"
+    },
+    "contact_address": {
+      "label": "Contact: Address",
+      "en": "Ethiopia, Oromiya, Bishoftu Kebele 05",
+      "am": "ኢትዮጵያ፣ ኦሮሚያ፣ ቢሾፍቱ ቀበሌ 05"
+    },
+    "contact_email": {
+      "label": "Contact: Email",
+      "en": "rotomethiopia@reachone-touchone.org",
+      "am": "rotomethiopia@reachone-touchone.org"
+    },
+    "contact_form_heading": {
+      "label": "Contact: Form Heading",
+      "en": "Send Us a Message",
+      "am": "��ልእክት ላኩልን"
+    },
+    "contact_get_in_touch": {
+      "label": "Contact: Get in Touch Heading",
+      "en": "Get in Touch",
+      "am": "ግንኙነት ይፍጠሩ"
+    },
+    "contact_map_desc": {
+      "label": "Contact: Map Description",
+      "en": "Visit our center in the heart of Bishoftu",
+      "am": "በቢሾፍቱ እምብርት ላይ ያለውን ማዕከላችንን ይጎብኙ"
+    },
+    "contact_map_heading": {
+      "label": "Contact: Map Heading",
+      "en": "Find Us",
+      "am": "ያግኙን"
+    },
+    "contact_phone": {
+      "label": "Contact: Phone",
+      "en": "+251 989707777",
+      "am": "+251 989707777"
+    },
+    "contact_title": {
+      "label": "Contact Section Title",
+      "en": "Contact Us",
+      "am": "ያግኙን"
+    },
+    "hero_btn_discover": {
+      "label": "Hero Button: Discover",
+      "en": "Discover",
+      "am": "ይወቁ"
+    },
+    "hero_btn_learn": {
+      "label": "Hero Button: Learn More",
+      "en": "Learn More",
+      "am": "ተጨማሪ ይወቁ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Older persons and their dependents living dignified and fulfilling lives.",
+      "am": "አረጋውያን እና ጥገኞቻቸው በክብር እና በእርካታ ሲኖሩ።"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "ROTOM-Ethiopia",
+      "am": "ሮቶም-ኢትዮጵያ"
+    },
+    "impact_stat1_label": {
+      "label": "Impact Stat 1: Label",
+      "en": "Elders Reached",
+      "am": "የደረስንባቸው ሽማግሌዎች"
+    },
+    "impact_stat1_num": {
+      "label": "Impact Stat 1: Number",
+      "en": "120+",
+      "am": "120+"
+    },
+    "impact_stat2_label": {
+      "label": "Impact Stat 2: Label",
+      "en": "Grandchildren & Dependents",
+      "am": "የልጅ ልጆች እና ጥገኞች"
+    },
+    "impact_stat2_num": {
+      "label": "Impact Stat 2: Number",
+      "en": "70+",
+      "am": "70+"
+    },
+    "impact_stat3_label": {
+      "label": "Impact Stat 3: Label",
+      "en": "Seniors in Center",
+      "am": "በማዕከሉ ውስጥ ያሉ አረጋውያን"
+    },
+    "impact_stat3_num": {
+      "label": "Impact Stat 3: Number",
+      "en": "30+",
+      "am": "30+"
+    },
+    "impact_stat4_label": {
+      "label": "Impact Stat 4: Label",
+      "en": "Volunteers",
+      "am": "በጎ ፈቃደኞች"
+    },
+    "impact_stat4_num": {
+      "label": "Impact Stat 4: Number",
+      "en": "500+",
+      "am": "500+"
+    },
+    "impact_stat5_label": {
+      "label": "Impact Stat 5: Label",
+      "en": "Indirectly Supported",
+      "am": "በተዘዋዋሪ ድጋፍ የተደረገላቸው"
+    },
+    "impact_stat5_num": {
+      "label": "Impact Stat 5: Number",
+      "en": "200+",
+      "am": "200+"
+    },
+    "impact_title": {
+      "label": "Impact Section Title",
+      "en": "Our Impact",
+      "am": "ተጽኖአችን"
+    },
+    "partners_intro": {
+      "label": "Partners Intro Text",
+      "en": "A sincere thank you to our global family of partners and supporters. Whether you are an organization or an individual, your contributions provide more than just help. They foster a sense of family for our seniors and a future for their grandchildren. Thank you for standing with us to improve life for Ethiopia's elders.",
+      "am": "ለአለም አቀፍ የአጋሮቻችን እና የደጋፊዎቻችን ቤተሰብ በልባዊ ምስጋና እናመሰግናለን። ድርጅትም ሆኑ ግለሰብ፣ አስተዋፅዖዎቻችሁ ከመርዳት ባለፈ ብዙ ነገር ያበረክታሉ። ለአረጋውያናችን የቤተሰብ ስሜት እና ለልጅ ልጆቻቸው የወደፊት ዕድል ይፈጥራሉ። የኢትዮጵያን ሽማግሌዎች ህይወት ለማሻሻል ከኛ ጋር ስለቆማችሁ እናመሰግናለን።"
+    },
+    "partners_title": {
+      "label": "Partners Section Title",
+      "en": "Our Partners",
+      "am": "አጋሮቻችን"
+    },
+    "pillar1_desc": {
+      "label": "Pillar 1 Description",
+      "en": "We meet elders where they are, providing crucial access to medical care, safe housing, hygiene resources, monthly nutritional supplements, and livelihood support.",
+      "am": "ሽማግሌዎችን ባሉበት እንገናኛቸዋለን፣ ለህክምና እንክብካቤ፣ ደህንነቱ የተጠበቀ መኖሪያ ቤት፣ የንፅህና አጠባበቅ ግብአቶች፣ ወርሃዊ የአመጋገብ ማሟያዎች እና የኑሮ ድጋፍ እንዲኖራቸው እናደርጋለን።"
+    },
+    "pillar1_title": {
+      "label": "Pillar 1 Title",
+      "en": "Home-Based Care",
+      "am": "በቤት ውስጥ እንክብካቤ"
+    },
+    "pillar2_desc": {
+      "label": "Pillar 2 Description",
+      "en": "We invest in the future by delivering complete educational support to the grandchildren raised by our elderly beneficiaries.",
+      "am": "በጥቅማጥቅሞቻችን አማካኝነት በአረጋውያን ለሚያደጉ የልጅ ልጆች ሙሉ የትምህርት ድጋፍ በማድረግ ለወደፊቱ ኢንቨስት እናደርጋለን።"
+    },
+    "pillar2_title": {
+      "label": "Pillar 2 Title",
+      "en": "Grandchildren Support",
+      "am": "የልጅ ልጆች ድጋፍ"
+    },
+    "pillar3_desc": {
+      "label": "Pillar 3 Description",
+      "en": "We provide a loving, fully-equipped residential haven for formerly homeless, abandoned, and severely ill older persons, restoring their health and dignity.",
+      "am": "ቀደም ሲል ቤት ለሌላቸው፣ ትተው ለተሄዱባቸው እና በከባድ ህመም ለሚሰቃዩ አረጋውያን ፍቅር ያለው፣ ሙሉ በሙሉ የታጠቀ የመኖሪያ መጠጊያ እናቀርባለን፣ ጤናቸውን እና ክብራቸውን ወደ ነበረበት እንመልሳለን።"
+    },
+    "pillar3_title": {
+      "label": "Pillar 3 Title",
+      "en": "Center-Based Care",
+      "am": "ማዕከል ተኮር እንክብካቤ"
+    },
+    "pillars_intro": {
+      "label": "Pillars Intro Text",
+      "en": "Our holistic, multigenerational care model relies on three essential pillars:",
+      "am": "የእኛ ሁሉን አቀፍ፣ ትውልድ ተከታታይ የእንክብካቤ ሞዴል በሦስት አስፈላጊ ምሰሶዎች ላይ የተመሠረተ ነው፦"
+    },
+    "pillars_title": {
+      "label": "Pillars Section Title",
+      "en": "Our Pillars of Care",
+      "am": "የእንክብካቤ ምሰሶዎቻችን"
+    },
+    "testimonials_title": {
+      "label": "Testimonials Section Title",
+      "en": "What People Say",
+      "am": "ሰዎች የሚሉት"
+    }
+  },
+  "homebased": {
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Creating a Caring and Supportive Home Environment for Our Seniors",
+      "am": "ለአረጋውያናችን ተንከባካቢ እና ደጋፊ የቤት ምህዳር መፍጠር"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Home-Based Senior Support",
+      "am": "በቤት ውስጥ የአረጋውያን ድጋፍ"
+    },
+    "renovation_intro": {
+      "label": "Renovation Intro Text",
+      "en": "We rebuild and renovate homes for our elderly beneficiaries, ensuring they have safe and comfortable living conditions.",
+      "am": "ለአረጋውያን ተጠቃሚዎቻችን ቤቶችን እንገነባለን እና እናድሳለን፣ ደህንነታቸው የተጠበቀ እና ምቹ የኑሮ ሁኔታ እንዲኖራቸው እናደርጋለን።"
+    },
+    "renovation_title": {
+      "label": "Renovation Section Title",
+      "en": "House Rebuilding & Renovation",
+      "am": "ቤት መገንባት እና እድሳት"
+    },
+    "scope_intro": {
+      "label": "Scope Intro Text",
+      "en": "ROTOM Ethiopia provides a range of home-based support programs designed to enhance the quality of life for 80 older persons in our community:",
+      "am": "ሮቶም ኢትዮጵያ በማህበረሰባችን ውስጥ ለ80 አረጋውያን የህይወት ጥራት ለማሻሻል የተነደፉ የተለያዩ በቤት ውስጥ የድጋፍ ፕሮግራሞችን ይሰጣል፦"
+    },
+    "scope_title": {
+      "label": "Scope Section Title",
+      "en": "Our Scope",
+      "am": "ወሰናችን"
+    },
+    "svc1_desc": {
+      "label": "Service 1 Description",
+      "en": "Promoting emotional and social well-being through monthly meetings and supportive home visits.",
+      "am": "በወርሃዊ ስብሰባዎች እና በደጋፊ የቤት ጉብኝቶች ስሜታዊ እና ማህበራዊ ደህንነትን ማስፋፋት።"
+    },
+    "svc1_title": {
+      "label": "Service 1 Title",
+      "en": "Physical and Emotional Support",
+      "am": "አካላዊ እና ስሜታዊ ድጋፍ"
+    },
+    "svc2_desc": {
+      "label": "Service 2 Description",
+      "en": "Offering medical services, annual health check-ups, monthly sanitation supplies, and educational resources to improve overall health.",
+      "am": "አጠቃላይ ጤናን ለማሻሻል የህክምና አገልግሎት፣ አመታዊ የጤና ምርመራ፣ ወርሃዊ የንፅህና ቁሳቁሶች እና የትምህርት ግብአቶች መስጠት።"
+    },
+    "svc2_title": {
+      "label": "Service 2 Title",
+      "en": "Health Enhancement",
+      "am": "ጤና ማጎልበት"
+    },
+    "svc3_desc": {
+      "label": "Service 3 Description",
+      "en": "Providing monthly grocery support to ensure access to essential resources for older adults.",
+      "am": "ለአረጋውያን አስፈላጊ ግብአቶች ተደራሽነት ለማረጋገጥ ወርሃዊ የግሮሰሪ ድጋፍ መስጠት።"
+    },
+    "svc3_title": {
+      "label": "Service 3 Title",
+      "en": "Income and Food Security",
+      "am": "ገቢ እና የምግብ ዋስትና"
+    },
+    "svc4_desc": {
+      "label": "Service 4 Description",
+      "en": "Reducing the burden on older caregivers by supplying educational resources to empower the next generation.",
+      "am": "ቀጣዩን ትውልድ ለማብቃት የትምህርት ግብአቶችን በማቅረብ በአረጋውያን ተንከባካቢዎች ላይ ያለውን ሸክም መቀነስ።"
+    },
+    "svc4_title": {
+      "label": "Service 4 Title",
+      "en": "Educational Empowerment for Grandchildren",
+      "am": "ለልጅ ልጆች የትምህርት ማብቃት"
+    },
+    "svc5_desc": {
+      "label": "Service 5 Description",
+      "en": "Facilitating home repairs, holiday packages and clothing",
+      "am": "የቤት ጥገናን፣ የበዓል ጥቅሎችን እና አልባሳትን ማመቻቸት"
+    },
+    "svc5_title": {
+      "label": "Service 5 Title",
+      "en": "Additional Support",
+      "am": "ተጨማሪ ድጋፍ"
+    }
+  },
+  "navbar": {
+    "brand_name": {
+      "label": "Brand Name",
+      "en": "ROTOM Ethiopia",
+      "am": "ሮቶም ኢትዮጵያ"
+    },
+    "brand_tagline": {
+      "label": "Brand Tagline",
+      "en": "Older persons living dignified & fulfilled lives.",
+      "am": "አረጋውያን በክብር እና በእርካታ ሲኖሩ።"
+    },
+    "nav_about": {
+      "label": "Nav: About Us",
+      "en": "ABOUT US",
+      "am": "ስለ እኛ"
+    },
+    "nav_blog": {
+      "label": "Nav: Blog",
+      "en": "PURPOSE",
+      "am": "ዓላማ"
+    },
+    "nav_donate": {
+      "label": "Nav: Engage",
+      "en": "ENGAGE",
+      "am": "ተሳተፍ"
+    },
+    "nav_events": {
+      "label": "Nav: Events",
+      "en": "EVENTS",
+      "am": "ዝግጅቶች"
+    },
+    "nav_home": {
+      "label": "Nav: Home",
+      "en": "HOME",
+      "am": "መነሻ"
+    },
+    "nav_newsletter": {
+      "label": "Nav: Newsletter",
+      "en": "NEWSLETTER",
+      "am": ""
+    },
+    "nav_stories": {
+      "label": "Nav: Stories",
+      "en": "STORIES",
+      "am": "ታሪኮች"
+    }
+  },
+  "newsletter": {
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Stay informed with the latest updates, stories, and news from ROTOM Ethiopia.",
+      "am": ""
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Our Newsletter",
+      "am": ""
+    },
+    "no_posts_msg": {
+      "label": "No Posts Message",
+      "en": "No newsletter posts available at the moment. Check back soon!",
+      "am": ""
+    },
+    "page_title": {
+      "label": "Page Title",
+      "en": "Newsletter",
+      "am": ""
+    },
+    "subscribe_btn": {
+      "label": "Subscribe Button",
+      "en": "Subscribe",
+      "am": ""
+    },
+    "subscribe_text": {
+      "label": "Subscribe Prompt",
+      "en": "Subscribe to our newsletter to get the latest updates delivered to your inbox.",
+      "am": ""
+    }
+  },
+  "purpose": {
+    "elders_subtitle": {
+      "label": "Elders Challenge: Subtitle",
+      "en": "The hardships faced by older persons in Ethiopia",
+      "am": "በኢትዮጵያ አረጋውያን የሚያጋጥሟቸው ችግሮች"
+    },
+    "elders_title": {
+      "label": "Elders Challenge: Title",
+      "en": "Elders Challenge in Ethiopia",
+      "am": "በኢትዮጵያ የሽማግሌዎች ፈተና"
+    },
+    "glance_stat1_label": {
+      "label": "Stat 1: Label",
+      "en": "Total Population",
+      "am": "አጠቃላይ ህዝብ ብዛት"
+    },
+    "glance_stat1_num": {
+      "label": "Stat 1: Number",
+      "en": "135M",
+      "am": "135 ሚሊዮን"
+    },
+    "glance_stat2_label": {
+      "label": "Stat 2: Label",
+      "en": "Over Age 60",
+      "am": "ከ60 ዓመት በላይ"
+    },
+    "glance_stat2_num": {
+      "label": "Stat 2: Number",
+      "en": "5.3%",
+      "am": "5.3%"
+    },
+    "glance_stat3_label": {
+      "label": "Stat 3: Label",
+      "en": "Women Life Expectancy",
+      "am": "የሴቶች የህይወት ተስፋ"
+    },
+    "glance_stat3_num": {
+      "label": "Stat 3: Number",
+      "en": "71",
+      "am": "71"
+    },
+    "glance_stat4_label": {
+      "label": "Stat 4: Label",
+      "en": "Men Life Expectancy",
+      "am": "የወንዶች የህይወት ተስፋ"
+    },
+    "glance_stat4_num": {
+      "label": "Stat 4: Number",
+      "en": "65",
+      "am": "65"
+    },
+    "glance_subtitle": {
+      "label": "Ethiopia at a Glance: Subtitle",
+      "en": "Understanding the demographic landscape that shapes our mission",
+      "am": "ተልዕኳችንን የሚቀርጸውን የስነ-ህዝብ ሁኔታ መረዳት"
+    },
+    "glance_title": {
+      "label": "Ethiopia at a Glance: Title",
+      "en": "Ethiopia at a Glance",
+      "am": "ኢትዮጵያ በአጭር መልክ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Understanding Ethiopia's challenges and how ROTOM is making a difference in the lives of our elders",
+      "am": "የኢትዮጵያን ተግዳሮቶች እና ሮቶም በሽማግሌዎቻችን ህይወት ላይ እያሳደረ ያለውን ለውጥ መረዳት"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Our Purpose",
+      "am": "ዓላማችን"
+    },
+    "rotom_subtitle": {
+      "label": "ROTOM Challenge: Subtitle",
+      "en": "Understanding the operational hurdles we work tirelessly to overcome",
+      "am": "ለማሸነፍ ደክመን የምንሰራቸውን የስራ ችግሮች መረዳት"
+    },
+    "rotom_title": {
+      "label": "ROTOM Challenge: Title",
+      "en": "The Challenge of ROTOM Ethiopia",
+      "am": "የሮቶም ኢትዮጵያ ፈተና"
+    }
+  },
+  "stories": {
+    "cta_btn_donate": {
+      "label": "CTA Button: Donate",
+      "en": "Donate Now",
+      "am": "አሁን ይለግሱ"
+    },
+    "cta_btn_volunteer": {
+      "label": "CTA Button: Volunteer",
+      "en": "Volunteer",
+      "am": "በጎ ፈቃደኛ"
+    },
+    "cta_subtitle": {
+      "label": "CTA Section Subtitle",
+      "en": "Your support can transform the life of an elder in need.",
+      "am": "ድጋፍዎ የተቸገረ ሽማግሌን ህይወት መለወጥ ይችላል።"
+    },
+    "cta_title": {
+      "label": "CTA Section Title",
+      "en": "Help Us Write More Success Stories",
+      "am": "ተጨማሪ የስኬት ታሪኮችን እንድንጽፍ እርዱን"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Witness the incredible journeys of our seniors - from struggle to hope, from isolation to community.",
+      "am": "የአረጋውያናችንን አስገራሚ ጉዞዎች ይመስክሩ - ከትግል ወደ ተስፋ፣ ከመገለል ወደ ማህበረሰብ።"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Transformation Stories",
+      "am": "የለውጥ ታሪኮች"
+    },
+    "intro_subtitle": {
+      "label": "Intro Section Subtitle",
+      "en": "Every elder who comes to ROTOM has a unique story. Here are just a few of the remarkable transformations we've witnessed through the power of care, community, and compassion.",
+      "am": "ወደ ሮቶም የሚመጣ እያንዳንዱ ሽማግሌ ልዩ ታሪክ አለው። በእንክብካቤ፣ በማህበረሰብ እና በርህራሄ ኃይል ካየናቸው አስደናቂ ለውጦች ጥቂቶቹ እነሆ።"
+    },
+    "intro_title": {
+      "label": "Intro Section Title",
+      "en": "Lives Changed Through Love",
+      "am": "በፍቅር የተለወጡ ህይወቶች"
+    }
+  },
+  "takeaction": {
+    "donate_items_desc": {
+      "label": "Donate Items Description",
+      "en": "Your generous donations help support our programs and the elders in our care. We are currently accepting:",
+      "am": "የእርስዎ ልግስና ልገሳዎች ፕሮግራሞቻችንን እና በእኛ እንክብካቤ ውስጥ ያሉ ሽማግሌዎችን ለመደገፍ ይረዳሉ። በአሁኑ ጊዜ እንቀበላለን፦"
+    },
+    "donate_items_list": {
+      "label": "Donate Items List (one per line)",
+      "en": "Non-perishable food items\nClothing for elders (clean and gently used)\nAdult diapers\nSanitary materials\nOffice supplies (paper, pens, notebooks)\nOther essentials as needed",
+      "am": "የማይበላሹ የምግብ ዕቃዎች\nለሽማግሌዎች አልባሳት (ንጹህ እና በትንሹ ጥቅም ላይ የዋሉ)\nየአዋቂዎች ዳይፐር\nየንፅህና ቁሳቁሶች\nየቢሮ እቃዎች (ወረቀት፣ ብዕር፣ የንድፍ ደብተሮች)\nእንደአስፈላጊነቱ ሌሎች አስፈላጊ ነገሮች"
+    },
+    "donate_items_title": {
+      "label": "Donate Items Card Title",
+      "en": "Donate Items",
+      "am": "ዕቃዎችን ለግሱ"
+    },
+    "feeding_intro": {
+      "label": "Feeding Section Intro",
+      "en": "Join our feeding program and help provide nutritious meals to seniors in our care.",
+      "am": "የአመጋገብ ፕሮግራማችንን ይቀላቀሉ እና በእኛ እንክብካቤ ውስጥ ላሉ አረጋውያን አልሚ ምግብ ለማቅረብ ይረዱ።"
+    },
+    "feeding_title": {
+      "label": "Feeding Section Title",
+      "en": "Register to Feed Elders",
+      "am": "ሽማግሌዎችን ለመመገብ ይመዝገቡ"
+    },
+    "financial_desc": {
+      "label": "Financial Support Description",
+      "en": "Your monetary donations directly fund our programs and help us reach more elders in need.",
+      "am": "የእርስዎ የገንዘብ ልገሳዎች ፕሮግራሞቻችንን በቀጥታ የሚደግፉ እና ተጨማሪ የተቸገሩ ሽማግሌዎች እንድንደርስ ይረዱናል።"
+    },
+    "financial_title": {
+      "label": "Financial Support Card Title",
+      "en": "Financial Support",
+      "am": "የገንዘብ ድጋፍ"
+    },
+    "give_intro": {
+      "label": "Give Section Intro",
+      "en": "Your generous contributions help us provide essential support to elders and their families. Every donation, whether items or financial support, makes a meaningful difference in their lives.",
+      "am": "የእርስዎ ልግስና አስተዋፅዖዎች ለሽማግሌዎች እና ለቤተሰቦቻቸው አስፈላጊ ድጋፍ እንድንሰጥ ይረዱናል። እያንዳንዱ ልገሳ፣ ዕቃም ሆነ የገንዘብ ድጋፍ፣ በህይወታቸው ላይ ትርጉም ያለው ለውጥ ያመጣል።"
+    },
+    "give_title": {
+      "label": "Give Section Title",
+      "en": "Give",
+      "am": "ይለግሱ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Your involvement makes a real difference in the lives of older persons and their dependents. Discover how you can contribute.",
+      "am": "የእርስዎ ተሳትፎ በአረጋውያን እና በጥገኞቻቸው ህይወት ላይ እውነተኛ ለውጥ ያመጣል። እንዴት እንደሚያበረክቱ ይወቁ።"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Take Action",
+      "am": "ይንቀሳቀሱ"
+    },
+    "visit_hours": {
+      "label": "Visiting Hours",
+      "en": "Monday - Friday: 9:00 AM - 5:00 PM\nSaturday: 10:00 AM - 3:00 PM",
+      "am": "ሰኞ - አርብ፦ 9፡00 - 17፡00\nቅዳሜ፦ 10፡00 - 15፡00"
+    },
+    "visit_intro": {
+      "label": "Visit Section Intro",
+      "en": "We warmly welcome visitors to our center. Come and see the work we do and meet the seniors we serve.",
+      "am": "ጎብኝዎችን ወደ ማዕከላችን በሞቅ ደህና እንቀበላለን። የምንሰራውን ስራ ለማየት እና የምናገለግላቸውን አረጋውያን ለመገናኘት ይምጡ።"
+    },
+    "visit_phone": {
+      "label": "Visit Section Phone",
+      "en": "Call to Schedule",
+      "am": "Call to Schedule"
+    },
+    "visit_title": {
+      "label": "Visit Section Title",
+      "en": "Visit Us",
+      "am": "ይጎብኙን"
+    },
+    "volunteer_intro": {
+      "label": "Volunteer Section Intro",
+      "en": "Join our team of dedicated volunteers and help make a real difference in the lives of our seniors.",
+      "am": "ታታሪ በጎ ፈቃደኞቻችንን ይቀላቀሉ እና በአረጋውያናችን ህይወት ላይ እውነተኛ ለውጥ ለማምጣት ይረዱ።"
+    },
+    "volunteer_opps": {
+      "label": "Volunteer Opportunities (one per line)",
+      "en": "Daily care and companionship\nMedical and health support\nEducational tutoring for grandchildren\nEvent organization and coordination\nFundraising and awareness campaigns\nSkills training and workshops",
+      "am": "ዕለታዊ እንክብካቤ እና ጓደኝነት\nየህክምና እና የጤና ድጋፍ\nለልጅ ልጆች የትምህርት ድጋፍ\nዝግጅት ማደራጀት እና ማስተባበር\nየገንዘብ ማሰባሰብ እና የግንዛቤ ማስጨበጫ ዘመቻዎች\nየክህሎት ስልጠና እና አውደ ጥናቶች"
+    },
+    "volunteer_title": {
+      "label": "Volunteer Section Title",
+      "en": "Make a Difference",
+      "am": "ለውጥ ያምጡ"
+    }
+  },
+  "volunteer": {
+    "gallery_title": {
+      "label": "Gallery Section Title",
+      "en": "Volunteers in action",
+      "am": "በጎ ፈቃደኞች በስራ ላይ"
+    },
+    "hero_subtitle": {
+      "label": "Hero Subtitle",
+      "en": "Join our mission to support and care for seniors in Ethiopia",
+      "am": "በኢትዮጵያ አረጋውያንን ለመደገፍ እና ለመንከባከብ ተልዕኳችንን ይቀላቀሉ"
+    },
+    "hero_title": {
+      "label": "Hero Title",
+      "en": "Volunteer with Us",
+      "am": "ከእኛ ጋር በጎ ፈቃደኛ ይሁኑ"
+    },
+    "impact1_desc": {
+      "label": "Impact Item 1 Description",
+      "en": "Providing essential care and support to seniors in need",
+      "am": "ለተቸገሩ አረጋውያን አስፈላጊ እንክብካቤ እና ድጋፍ መስጠት"
+    },
+    "impact1_title": {
+      "label": "Impact Item 1 Title",
+      "en": "Daily Care",
+      "am": "ዕለታዊ እንክብካቤ"
+    },
+    "impact2_desc": {
+      "label": "Impact Item 2 Description",
+      "en": "Creating meaningful connections and fostering a sense of belonging",
+      "am": "ትርጉም ያላቸውን ግንኙነቶች መፍጠር እና የንብረትነት ስሜትን ማዳበር"
+    },
+    "impact2_title": {
+      "label": "Impact Item 2 Title",
+      "en": "Community Building",
+      "am": "ማህበረሰብ መገንባት"
+    },
+    "impact3_desc": {
+      "label": "Impact Item 3 Description",
+      "en": "Organizing events and activities to keep seniors engaged",
+      "am": "አረጋውያንን ተሳታፊ ለማድረግ ዝግጅቶችን እና እንቅስቃሴዎችን ማደራጀት"
+    },
+    "impact3_title": {
+      "label": "Impact Item 3 Title",
+      "en": "Social Activities",
+      "am": "ማህበራዊ እንቅስቃሴዎች"
+    },
+    "impact_title": {
+      "label": "Impact Section Title",
+      "en": "Our Impact",
+      "am": "ተጽኖአችን"
+    },
+    "join_intro": {
+      "label": "Join Section Intro",
+      "en": "Fill out the form below to start your volunteer journey with us",
+      "am": "የበጎ ፈቃደኝነት ጉዞዎን ከእኛ ጋር ለመጀመር ከዚህ በታች ያለውን ቅጽ ይሙሉ"
+    },
+    "join_title": {
+      "label": "Join Section Title",
+      "en": "Join Our Team",
+      "am": "ቡድናችንን ይቀላቀሉ"
+    }
+  }
+}

@@ -10,6 +10,8 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.core.cache import cache
 from django.http import JsonResponse, HttpResponse
+from django.utils.html import conditional_escape
+from django.utils.safestring import mark_safe
 from .models import Event, Payment, PreviousEvent, InterestCategory, Newsletter, SiteContent
 from .forms import ContactForm, FeedingRegistrationForm, SubscriberForm, VolunteerProfileForm
 from django.utils import timezone
@@ -17,9 +19,38 @@ from django.utils import timezone
 logger = logging.getLogger(__name__)
 
 
+class SiteContentDict(dict):
+    """A dict of page content that also tracks which keys are deleted (inactive)."""
+    def __init__(self, items, deleted):
+        super().__init__(items)
+        self.deleted = deleted
+
+
+def _bilingual_value(en_value, am_value):
+    """Wrap EN/AM values in language spans; return plain EN if no AM."""
+    if not am_value:
+        return en_value
+    en = conditional_escape(en_value) if en_value else ''
+    am = conditional_escape(am_value) if am_value else ''
+    return mark_safe(
+        f'<span class="lang-en">{en}</span>'
+        f'<span class="lang-am">{am}</span>'
+    )
+
+
 def _page_content(page):
-    """Return a dict of all SiteContent values for a page, keyed by content key."""
-    return {obj.key: obj.value for obj in SiteContent.objects.filter(page=page)}
+    """Return a SiteContentDict with bilingual-wrapped values + .deleted set.
+    Use content.key for bilingual HTML, content.key_raw for plain English (attributes)."""
+    objs = SiteContent.objects.filter(page=page)
+    content = {}
+    deleted = set()
+    for obj in objs:
+        if obj.is_active:
+            content[obj.key] = _bilingual_value(obj.value, obj.value_am)
+            content[obj.key + '_raw'] = obj.value
+        else:
+            deleted.add(obj.key)
+    return SiteContentDict(content, deleted)
 
 
 def content_check(request):
@@ -123,11 +154,18 @@ def achievements(request):
     return render(request, 'rotom/achievements.html')
 
 def centerbased(request):
-    from rotom.models import CenterPhoto
+    from rotom.models import CenterPhoto, CenterService
     center_photos = CenterPhoto.objects.filter(is_active=True).order_by('order', 'title')
+    center_services = CenterService.objects.filter(is_active=True).order_by('order', 'title')
     content = _page_content('centerbased')
     navbar_content = _page_content('navbar')
-    return render(request, 'rotom/centerbased.html', {'center_photos': center_photos, 'content': content, 'navbar_content': navbar_content})
+    return render(request, 'rotom/centerbased.html', {
+        'center_photos': center_photos,
+        'services': center_services,
+        'content': content,
+        'content_deleted': content.deleted,
+        'navbar_content': navbar_content,
+    })
 
 def homebased(request):
     from .models import HouseRenovation
@@ -179,9 +217,12 @@ def events_view(request):
     now = timezone.now()
     upcoming_events = Event.objects.filter(event_date__gte=now).select_related().order_by('event_date')
     previous_photos = PreviousEvent.objects.select_related().order_by('-event_date')
+    content = _page_content('events')
     return render(request, 'rotom/events.html', {
         'upcoming_events': upcoming_events,
-        'previous_photos': previous_photos
+        'previous_photos': previous_photos,
+        'content': content,
+        'content_deleted': content.deleted,
     })
 
 
@@ -224,8 +265,8 @@ def donate(request):
             logger.warning(f"ValueError for amount: {amount}")
             return redirect('donate')
 
-        # Validate email
-        if not email or '@' not in email or '.' not in email:
+        # Validate email (optional)
+        if email and ('@' not in email or '.' not in email):
             messages.error(request, 'Please provide a valid email address.')
             logger.warning(f"Invalid email: {email}")
             return redirect('donate')
@@ -236,8 +277,8 @@ def donate(request):
             logger.warning(f"Missing names: first_name={first_name}, last_name={last_name}")
             return redirect('donate')
 
-        # Validate phone number (if provided)
-        if phone_number and (not (phone_number.startswith('09') or phone_number.startswith('07')) or len(phone_number) != 10):
+        # Validate phone number (required)
+        if not phone_number or not (phone_number.startswith('09') or phone_number.startswith('07')) or len(phone_number) != 10:
             messages.error(request, 'Phone number must be 10 digits starting with 09 or 07.')
             logger.warning(f"Invalid phone number: {phone_number}")
             return redirect('donate')
@@ -460,12 +501,18 @@ def stories(request):
     })
 
 def blog(request):
-    from .models import BlogPost
-    from django.core.paginator import Paginator
-    posts = BlogPost.objects.filter(published=True).order_by('-created_at')
-    paginator = Paginator(posts, 6)
-    newsletters = paginator.get_page(request.GET.get('page'))
-    return render(request, 'rotom/blog.html', {'newsletters': newsletters})
+    from rotom.models import ChallengeCard
+    content = _page_content('purpose')
+    navbar_content = _page_content('navbar')
+    elders_cards = ChallengeCard.objects.filter(section='elders', is_active=True).order_by('order', 'title')
+    rotom_cards = ChallengeCard.objects.filter(section='rotom', is_active=True).order_by('order', 'title')
+    return render(request, 'rotom/blog.html', {
+        'content': content,
+        'content_deleted': content.deleted,
+        'elders_cards': elders_cards,
+        'rotom_cards': rotom_cards,
+        'navbar_content': navbar_content,
+    })
 
 def blog_detail(request, post_id):
     from django.shortcuts import get_object_or_404
@@ -475,6 +522,17 @@ def blog_detail(request, post_id):
     return render(request, 'rotom/blog_detail.html', {
         'newsletter': post,
         'related_posts': related_posts
+    })
+
+
+def newsletter_view(request):
+    from .models import BlogPost
+    posts = BlogPost.objects.filter(published=True).order_by('-created_at')
+    content = _page_content('newsletter')
+    return render(request, 'rotom/newsletter.html', {
+        'posts': posts,
+        'content': content,
+        'content_deleted': content.deleted,
     })
 def aboutus(request):
     from rotom.models import Milestone, TeamMember

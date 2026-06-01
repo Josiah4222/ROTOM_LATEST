@@ -2,7 +2,6 @@
 {% load static %}
 {% load image_tags %}
 
-{% block title %}Home-Based Senior Support{% endblock %}
 
 {% block hero_preload %}
 <link rel="preload" href="{% static 'images/homehome-hero.webp' %}" as="image" fetchpriority="high" type="image/webp">
@@ -19,15 +18,14 @@
 <section class="hero" style="position: relative; overflow: hidden;">
     {% webp_picture 'images/homehome-hero.jpg' alt="" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" %}
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(28, 101, 27, 0.75); z-index: 0;"></div>
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; z-index: 1; pointer-events: none;"></div>
     <div class="hero-content" style="position: relative; z-index: 2;">
         <h1>{{ content.hero_title|default:"Home-Based Senior Support" }}</h1>
         <p>{{ content.hero_subtitle|default:"Creating a Caring and Supportive Home Environment for Our Seniors" }}</p>
     </div>
 </section>
 
-<div class="main-content ethiopian-bg">
-    <section class="section ethiopian-section-border">
+<div class="main-content" style="background-color: #fafafa;">
+    <section class="section">
         <div class="section-header">
             <h2>{{ content.scope_title|default:"Our Scope" }}</h2>
             <p>{{ content.scope_intro|default:"ROTOM Ethiopia provides a range of home-based support programs designed to enhance the quality of life for 80 older persons in our community:" }}</p>
@@ -47,7 +45,7 @@
                 <p>{{ content.svc3_desc|default:"Providing monthly grocery support to ensure access to essential resources for older adults." }}</p>
             </div>
             <div class="service-card">
-                <h3><i class="fas fa-book"></i> {{ content.svc4_title|default:"Educational Empowerment for Grandchildren" }}</h3>
+                <h3><i class="fas fa-book"></i> {{ content.svc4_title|default:"Education Support" }}</h3>
                 <p>{{ content.svc4_desc|default:"Reducing the burden on older caregivers by supplying educational resources to empower the next generation." }}</p>
             </div>
             <div class="service-card">
@@ -65,7 +63,7 @@
         </div>
     </section>
 
-    <section class="section ethiopian-section-border corner-motif">
+    <section class="section">
         <div class="section-header Ren">
             <h2>{{ content.renovation_title|default:"House Rebuilding & Renovation" }}</h2>
             <p style="color: #6b7280; max-width: 650px; margin: 0 auto 2rem; font-size: 1rem; line-height: 1.7;">{{ content.renovation_intro|default:"Discover the impact of our home renovation program, improving living conditions for seniors through thoughtful upgrades and repairs." }}</p>

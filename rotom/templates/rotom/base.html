@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>{% block title %}ROTOM Ethiopia - Empowering Seniors{% endblock %}</title>
+    <title>ROTOM Ethiopia</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -24,8 +24,8 @@
     <meta property="og:image" content="{% static 'images/logo.png' %}">
 
     <!-- Favicon -->
-    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
-    <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+    <link rel="icon" href="{% static 'images/tablogo.PNG' %}" type="image/png">
+    <link rel="apple-touch-icon" href="{% static 'images/tablogo.PNG' %}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +34,11 @@
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+
+    <!-- Amharic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Agbalumo&family=Noto+Serif+Ethiopic:wght@100..900&display=swap" rel="stylesheet">
 
     {% block hero_preload %}{% endblock %}
 
@@ -53,13 +58,19 @@
     
     <style>
         /* ── Language switching ───────────────────────────── */
+        .lang-en { display: inline; }
         .lang-am { display: none; }
 
         html[data-lang="am"] .lang-en { display: none; }
         html[data-lang="am"] .lang-am { display: inline; }
 
-        /* Block-level elements (p, div, h*) need block not inline */
+        /* Block-level parents — make lang-am behave as block inside headings, paragraphs, divs */
         html[data-lang="am"] .lang-am.lang-block { display: block; }
+
+        /* Amharic font when language is active */
+        html[data-lang="am"] .lang-am {
+            font-family: 'Noto Serif Ethiopic', serif;
+        }
         /* Force remove any gaps at the top */
         html, body {
             margin: 0 !important;
