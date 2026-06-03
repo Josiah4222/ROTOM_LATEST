@@ -555,6 +555,9 @@ html::before {
         padding: 0 5px;
     }
 }
+[data-lang="en"] .lang-am { display: none; }
+[data-lang="am"] .lang-en { display: none; }
+:root:not([data-lang]) .lang-am { display: none; }
 
 @media (max-width: 375px) {
     .lang-toggle {
