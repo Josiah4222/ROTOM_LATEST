@@ -1,7 +1,14 @@
 from django.db import models
 from phonenumber_field.modelfields import PhoneNumberField
 from .utils import compress_image
-
+class ImageCompressMixin:
+    def _is_new_upload(self, field):
+        if not field:
+            return False
+        try:
+            return isinstance(field.file, InMemoryUploadedFile)
+        except (FileNotFoundError, ValueError, AttributeError):
+            return False
 
 class Day(models.Model):
     name = models.CharField(max_length=10)
@@ -282,12 +289,12 @@ class Story(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
-        from django.core.files.uploadedfile import InMemoryUploadedFile
-        if self.image_1 and isinstance(self.image_1.file, InMemoryUploadedFile):
+        from django.core.files.uploadedfile import UploadedFile
+        if self.image_1 and isinstance(self.image_1, UploadedFile):
             self.image_1 = compress_image(self.image_1)
-        if self.image_2 and isinstance(self.image_2.file, InMemoryUploadedFile):
+        if self.image_2 and isinstance(self.image_2, UploadedFile):
             self.image_2 = compress_image(self.image_2)
-        if self.image_3 and isinstance(self.image_3.file, InMemoryUploadedFile):
+        if self.image_3 and isinstance(self.image_3, UploadedFile):
             self.image_3 = compress_image(self.image_3)
         super().save(*args, **kwargs)
 

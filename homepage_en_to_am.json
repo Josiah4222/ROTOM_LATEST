@@ -1,0 +1,324 @@
+{
+  "meta": {
+    "note": "ROTOM Ethiopia Homepage - English to Amharic Translation File",
+    "instructions": "Fill in the 'am' field for each string. If the string doesn't need translation (e.g. numbers, emails), leave as-is."
+  },
+  "navbar": {
+    "brand_name": {
+      "en": "ROTOM Ethiopia",
+      "am": "ሮቶም ኢትዮጵያ"
+    },
+    "brand_tagline": {
+      "en": "Older persons living dignified & fulfilled lives.",
+      "am": "አረጋውያን በክብር እና በእርካታ ሲኖሩ።"
+    },
+    "nav_home": {
+      "en": "HOME",
+      "am": "መነሻ"
+    },
+    "nav_about": {
+      "en": "ABOUT US",
+      "am": "ስለ እኛ"
+    },
+    "nav_stories": {
+      "en": "STORIES",
+      "am": "ታሪኮች"
+    },
+    "nav_blog": {
+      "en": "PURPOSE",
+      "am": "ዓላማ"
+    },
+    "nav_events": {
+      "en": "EVENTS",
+      "am": "ዝግጅቶች"
+    },
+    "nav_donate": {
+      "en": "ENGAGE",
+      "am": "ተሳተፍ"
+    },
+    "nav_newsletter": {
+      "en": "NEWSLETTER",
+      "am": ""
+    },
+    "lang_en": {
+      "en": "EN",
+      "am": "EN"
+    },
+    "lang_am": {
+      "en": "AM",
+      "am": "አማ"
+    }
+  },
+  "hero": {
+    "hero_title": {
+      "en": "ROTOM-Ethiopia",
+      "am": "ሮቶም-ኢትዮጵያ"
+    },
+    "hero_subtitle": {
+      "en": "Older persons and their dependents living dignified and fulfilling lives.",
+      "am": "አረጋውያን እና ጥገኞቻቸው በክብር እና በእርካታ ሲኖሩ።"
+    },
+    "hero_btn_discover": {
+      "en": "Discover",
+      "am": "ይወቁ"
+    }
+  },
+  "impact_stats": {
+    "section_title": {
+      "en": "Our Impact",
+      "am": "ተጽኖአችን"
+    },
+    "stat1_num": {
+      "en": "120+",
+      "am": "120+"
+    },
+    "stat1_label": {
+      "en": "Elders Reached",
+      "am": "የደረስንባቸው ሽማግሌዎች"
+    },
+    "stat2_num": {
+      "en": "70+",
+      "am": "70+"
+    },
+    "stat2_label": {
+      "en": "Grandchildren & Dependents",
+      "am": "የልጅ ልጆች እና ጥገኞች"
+    },
+    "stat3_num": {
+      "en": "30+",
+      "am": "30+"
+    },
+    "stat3_label": {
+      "en": "Seniors in Center",
+      "am": "በማዕከሉ ውስጥ ያሉ አረጋውያን"
+    },
+    "stat4_num": {
+      "en": "500+",
+      "am": "500+"
+    },
+    "stat4_label": {
+      "en": "Volunteers",
+      "am": "በጎ ፈቃደኞች"
+    },
+    "stat5_num": {
+      "en": "200+",
+      "am": "200+"
+    },
+    "stat5_label": {
+      "en": "Indirectly Supported",
+      "am": "በተዘዋዋሪ ድጋፍ የተደረገላቸው"
+    }
+  },
+  "about": {
+    "section_title": {
+      "en": "Our Story",
+      "am": "ታሪካችን"
+    },
+    "paragraph_1": {
+      "en": "Reach One Touch One Mission (ROTOM) Ethiopia began in 2017, born from a deep belief in the transformative power of compassion and good deeds. Founded by a dedicated volunteer with a heart for the forgotten, our organization was built to be a lifeline for those who need it most. ROTOM Ethiopia is a fully registered civil society organization (Certificate number 3764) operating out of our main office in Bishoftu, Ethiopia.",
+      "am": "ሪች ዋን ታች ዋን ሚሽን (ሮቶም) ኢትዮጵያ እ.ኤ.አ. በ2017 ተጀመረ፣ ከርህራሄ እና ከመልካም ሥራ ትራንስፎርሜሽን ኃይል ጥልቅ እምነት ተወልዷል። በተረሱት ላይ ልብ ባለው ታታሪ በጎ ፈቃደኛ የተመሠረተው ድርጅታችን በጣም ለሚፈልጉት የሕይወት መስመር እንዲሆን ተገንብቷል። ሮቶም ኢትዮጵያ ሙሉ በሙሉ የተመዘገበ የሲቪል ማህበረሰብ ድርጅት ነው (የምስክር ወረቀት ቁጥር 3764) በዋና ጽሕፈት ቤታችን በቢሾፍቱ ፣ ኢትዮጵያ ውስጥ ይሰራል።"
+    },
+    "paragraph_2": {
+      "en": "We provide holistic support to vulnerable older adults who have rendered Great Service to the Nation and their dependents, working tirelessly to elevate their dignity, improve their living conditions, and ensure they live out their years with the respect and care they deserve.",
+      "am": "ለሀገር ታላቅ አገልግሎት ላበረከቱ ተጋላጊ አረጋውያን እና ጥገኞቻቸው አጠቃላይ ድጋፍ እናደርጋለን፣ ክብራቸውን ከፍ ለማድረግ፣ የኑሮ ሁኔታቸውን ለማሻሻል እና ዓመታትን በሚገባቸው አክብሮት እና እንክብካቤ እንዲኖሩ ለማድረግ ደክሞ እንሰራለን።"
+    }
+  },
+  "pillars": {
+    "section_title": {
+      "en": "Our Pillars of Care",
+      "am": "የእንክብካቤ ምሰሶዎቻችን"
+    },
+    "intro_text": {
+      "en": "Our holistic, multigenerational care model relies on three essential pillars:",
+      "am": "የእኛ ሁሉን አቀፍ፣ ትውልድ ተከታታይ የእንክብካቤ ሞዴል በሦስት አስፈላጊ ምሰሶዎች ላይ የተመሠረተ ነው፦"
+    },
+    "pillar1_title": {
+      "en": "Home-Based Care",
+      "am": "በቤት ውስጥ እንክብካቤ"
+    },
+    "pillar1_desc": {
+      "en": "We meet elders where they are, providing crucial access to medical care, safe housing, hygiene resources, monthly nutritional supplements, and livelihood support.",
+      "am": "ሽማግሌዎችን ባሉበት እንገናኛቸዋለን፣ ለህክምና እንክብካቤ፣ ደህንነቱ የተጠበቀ መኖሪያ ቤት፣ የንፅህና አጠባበቅ ግብአቶች፣ ወርሃዊ የአመጋገብ ማሟያዎች እና የኑሮ ድጋፍ እንዲኖራቸው እናደርጋለን።"
+    },
+    "pillar1_cta": {
+      "en": "Learn More",
+      "am": "ተጨማሪ ይወቁ"
+    },
+    "pillar2_title": {
+      "en": "Grandchildren Support",
+      "am": "የልጅ ልጆች ድጋፍ"
+    },
+    "pillar2_desc": {
+      "en": "We invest in the future by delivering complete educational support to the grandchildren raised by our elderly beneficiaries.",
+      "am": "በጥቅማጥቅሞቻችን አማካኝነት በአረጋውያን ለሚያደጉ የልጅ ልጆች ሙሉ የትምህርት ድጋፍ በማድረግ ለወደፊቱ ኢንቨስት እናደርጋለን።"
+    },
+    "pillar2_cta": {
+      "en": "Learn More",
+      "am": "ተጨማሪ ይወቁ"
+    },
+    "pillar3_title": {
+      "en": "Center-Based Care",
+      "am": "ማዕከል ተኮር እንክብካቤ"
+    },
+    "pillar3_desc": {
+      "en": "We provide a loving, fully-equipped residential haven for formerly homeless, abandoned, and severely ill older persons, restoring their health and dignity.",
+      "am": "ቀደም ሲል ቤት ለሌላቸው፣ ትተው ለተሄዱባቸው እና በከባድ ህመም ለሚሰቃዩ አረጋውያን ፍቅር ያለው፣ ሙሉ በሙሉ የታጠቀ የመኖሪያ መጠጊያ እናቀርባለን፣ ጤናቸውን እና ክብራቸውን ወደ ነበረበት እንመልሳለን።"
+    },
+    "pillar3_cta": {
+      "en": "Learn More",
+      "am": "ተጨማሪ ይወቁ"
+    }
+  },
+  "testimonials": {
+    "section_title": {
+      "en": "What People Say",
+      "am": "ሰዎች የሚሉት"
+    },
+    "empty_state": {
+      "en": "No testimonials available yet.",
+      "am": "ገና ምስክርነቶች የሉም።"
+    }
+  },
+  "partners": {
+    "section_title": {
+      "en": "Our Partners",
+      "am": "አጋሮቻችን"
+    },
+    "intro_text": {
+      "en": "A sincere thank you to our global family of partners and supporters. Whether you are an organization or an individual, your contributions provide more than just help. They foster a sense of family for our seniors and a future for their grandchildren. Thank you for standing with us to improve life for Ethiopia's elders.",
+      "am": "ለአለም አቀፍ የአጋሮቻችን እና የደጋፊዎቻችን ቤተሰብ በልባዊ ምስጋና እናመሰግናለን። ድርጅትም ሆኑ ግለሰብ፣ አስተዋፅዖዎቻችሁ ከመርዳት ባለፈ ብዙ ነገር ያበረክታሉ። ለአረጋውያናችን የቤተሰብ ስሜት እና ለልጅ ልጆቻቸው የወደፊት ዕድል ይፈጥራሉ። የኢትዮጵያን ሽማግሌዎች ህይወት ለማሻሻል ከኛ ጋር ስለቆማችሁ እናመሰግናለን።"
+    },
+    "empty_state": {
+      "en": "No partners to display at the moment.",
+      "am": "በአሁኑ ጊዜ የሚታዩ አጋሮች የሉም።"
+    }
+  },
+  "contact": {
+    "section_title": {
+      "en": "Contact Us",
+      "am": "ያግኙን"
+    },
+    "get_in_touch": {
+      "en": "Get in Touch",
+      "am": "ግንኙነት ይፍጠሩ"
+    },
+    "email": {
+      "en": "rotomethiopia@reachone-touchone.org",
+      "am": "rotomethiopia@reachone-touchone.org"
+    },
+    "phone": {
+      "en": "+251 989707777",
+      "am": "+251 989707777"
+    },
+    "form_heading": {
+      "en": "Send Us a Message",
+      "am": "መልእክት ላኩልን"
+    },
+    "form_label_name": {
+      "en": "Name",
+      "am": ""
+    },
+    "form_label_location": {
+      "en": "Location",
+      "am": ""
+    },
+    "form_label_email": {
+      "en": "Email",
+      "am": ""
+    },
+    "form_label_phone": {
+      "en": "Phone Number (optional)",
+      "am": ""
+    },
+    "form_label_message": {
+      "en": "Message",
+      "am": ""
+    },
+    "form_submit": {
+      "en": "Send Message",
+      "am": ""
+    },
+    "map_heading": {
+      "en": "Find Us",
+      "am": "ያግኙን"
+    },
+    "address": {
+      "en": "Ethiopia, Oromiya, Bishoftu Kebele 05",
+      "am": "ኢትዮጵያ፣ ኦሮሚያ፣ ቢሾፍቱ ቀበሌ 05"
+    }
+  },
+  "footer": {
+    "about_heading": {
+      "en": "ROTOM Ethiopia",
+      "am": ""
+    },
+    "about_text": {
+      "en": "Empowering older people in Ethiopia through a holistic, multigenerational approach—building communities where elders age with dignity and children & Youth grow with promise.",
+      "am": ""
+    },
+    "quicklinks_heading": {
+      "en": "Quick Links",
+      "am": ""
+    },
+    "link_home": {
+      "en": "Home",
+      "am": ""
+    },
+    "link_our_story": {
+      "en": "Our Story",
+      "am": ""
+    },
+    "link_events": {
+      "en": "Events",
+      "am": ""
+    },
+    "link_take_action": {
+      "en": "Take Action",
+      "am": ""
+    },
+    "link_newsletter": {
+      "en": "Newsletter",
+      "am": ""
+    },
+    "contact_heading": {
+      "en": "Contact Us",
+      "am": ""
+    },
+    "contact_address": {
+      "en": "Ethiopia, Oromiya, Bishoftu",
+      "am": ""
+    },
+    "contact_phone": {
+      "en": "+251 989707777",
+      "am": ""
+    },
+    "contact_email": {
+      "en": "rotomethiopia@reachone-touchone.org",
+      "am": ""
+    },
+    "subscribe_heading": {
+      "en": "Stay Updated",
+      "am": ""
+    },
+    "subscribe_text": {
+      "en": "Get the latest news and updates from ROTOM Ethiopia.",
+      "am": ""
+    },
+    "subscribe_placeholder": {
+      "en": "Your email address",
+      "am": ""
+    },
+    "subscribe_btn": {
+      "en": "Subscribe",
+      "am": ""
+    },
+    "copyright": {
+      "en": "© 2026 ROTOM Ethiopia. All Rights Reserved.",
+      "am": ""
+    },
+    "developed_by": {
+      "en": "Developed by Avodah Technology +251942365100 / +251933623024",
+      "am": ""
+    }
+  }
+}

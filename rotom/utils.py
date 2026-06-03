@@ -3,9 +3,8 @@ Utility functions for ROTOM application
 """
 from PIL import Image
 from io import BytesIO
-from django.core.files.uploadedfile import InMemoryUploadedFile
-import sys
-
+from django.core.files.uploadedfile import InMemoryUploadedFile, TemporaryUploadedFile
+import uuid
 
 def compress_image(image_field, max_width=1920, max_height=1080, quality=80):
     """
@@ -13,7 +12,11 @@ def compress_image(image_field, max_width=1920, max_height=1080, quality=80):
     """
     if not image_field:
         return image_field
-    
+
+    # Only compress new uploads, skip existing files on disk
+    if not isinstance(image_field.file, (InMemoryUploadedFile, TemporaryUploadedFile)):
+        return image_field
+
     try:
         # Open the image
         img = Image.open(image_field)
@@ -52,7 +55,7 @@ def compress_image(image_field, max_width=1920, max_height=1080, quality=80):
             'ImageField',
             new_name,
             'image/webp',
-            sys.getsizeof(output),
+            output.getbuffer().nbytes,
             None
         )
         

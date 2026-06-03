@@ -1,5 +1,6 @@
 # views.py (add edit views for Event and PreviousEvent)
 import json
+import logging
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib.auth import authenticate, login, logout
@@ -566,9 +567,17 @@ def edit_story(request, pk):
     if request.method == 'POST':
         form = StoryForm(request.POST, request.FILES, instance=story)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Story updated successfully!')
-            return redirect('dashboard:manage_stories')
+            try:
+                form.save()
+                messages.success(request, 'Story updated successfully!')
+                return redirect('dashboard:manage_stories')
+            except Exception as e:
+                logger = logging.getLogger(__name__)
+                logger.exception('Error saving story %s: %s', pk, e)
+                messages.error(request, f'Failed to save story: {e}')
+                return render(request, 'dashboard/story_form.html', {
+                    'form': form, 'title': 'Edit Story', 'story': story
+                })
     else:
         form = StoryForm(instance=story)
     return render(request, 'dashboard/story_form.html', {'form': form, 'title': 'Edit Story', 'story': story})
