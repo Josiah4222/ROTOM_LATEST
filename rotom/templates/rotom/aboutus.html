@@ -70,8 +70,8 @@
             {% endif %}
             <div class="timeline-content">
                 <div class="year-badge">{{ milestone.year }}</div>
-                <h3>{{ milestone.title }}</h3>
-                <p>{{ milestone.description }}</p>
+                <h3>{% bilingual milestone.title milestone.title_am %}</h3>
+                <p>{% bilingual milestone.description milestone.description_am %}</p>
             </div>
         </div>
         {% empty %}
@@ -90,17 +90,19 @@
             {% for member in team_members %}
             <div class="staff-member">
                 {% if member.image %}
+                    <div class="staff-avatar">
                     {% if member.image.name|slice:":7" == "images/" %}
                         <img src="{% static member.image.name %}" alt="{{ member.name }}" loading="lazy" decoding="async">
                     {% else %}
                         <img src="{{ member.image.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">
                     {% endif %}
+                    </div>
                 {% else %}
-                    <div class="staff-placeholder"><i class="fas fa-user"></i></div>
+                    <div class="staff-avatar staff-placeholder"><i class="fas fa-user"></i></div>
                 {% endif %}
                 <div class="staff-info">
                     <h3>{% bilingual member.name member.name_am %}</h3>
-                    <p>{{ member.position }}</p>
+                    <p>{% bilingual member.position member.position_am %}</p>
                 </div>
             </div>
             {% empty %}
@@ -211,13 +213,15 @@
     .group-photo-card.visible { opacity: 1; transform: translateY(0); }
     .team-picture { display: block; width: 100%; background: #e8ece8; }
     .group-photo-card img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .staff-avatar { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin: 0 auto 1rem; box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; border-radius: 0; box-shadow: none; margin: 0; }
     .staff-section { padding: 5rem 2rem; background: var(--background-light); }
     .staff-container { max-width: 1200px; margin: 0 auto; }
     .staff-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem; margin-top: 2rem; }
     .staff-member { text-align: center; opacity: 0; transform: translateY(30px); transition: all 0.5s ease; }
     .staff-member.visible { opacity: 1; transform: translateY(0); }
     .staff-member:hover { transform: translateY(-8px); }
-    .staff-member img, .staff-placeholder { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 25px rgba(0,0,0,0.12); transition: all 0.3s ease; margin: 0 auto 1rem; display: block; }
+    .staff-member img, .staff-placeholder { width: 160px; height: 160px; object-fit: cover; object-position: center 20%; transition: all 0.3s ease; display: block; }
     .staff-placeholder { background: linear-gradient(135deg, var(--main-color), var(--secondary-color)); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
     .staff-info h3 { font-size: 1.1rem; color: var(--main-color); font-weight: 700; margin-bottom: 0.3rem; }
     .staff-info p { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
@@ -230,14 +234,14 @@
         .team-photos-section, .staff-section { padding: 3rem 1.5rem; }
         .section-title { font-size: 2rem; }
         .staff-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-        .staff-member img, .staff-placeholder { width: 140px; height: 140px; }
+        .staff-avatar { width: 140px; height: 140px; }
     }
     @media (max-width: 480px) {
         .section-title { font-size: 1.8rem; }
         .group-photos-grid { grid-template-columns: 1fr; }
         .group-photo-card img { height: 260px; }
         .staff-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
-        .staff-member img, .staff-placeholder { width: 120px; height: 120px; }
+        .staff-avatar { width: 120px; height: 120px; }
     }
 </style>
 {% endblock %}
